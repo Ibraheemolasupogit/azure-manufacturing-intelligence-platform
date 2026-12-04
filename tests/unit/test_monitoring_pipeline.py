@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pandas as pd  # type: ignore[import-untyped]
@@ -172,7 +173,7 @@ def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output_dir = tmp_path / "outside"
     completed = subprocess.run(
         [
-            "python3",
+            sys.executable,
             "-m",
             "manufacturing_intelligence.monitoring",
             "--config",

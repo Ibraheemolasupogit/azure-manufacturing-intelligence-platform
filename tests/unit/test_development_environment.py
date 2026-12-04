@@ -91,3 +91,16 @@ def test_pre_commit_uses_locked_ruff_via_uv() -> None:
 
 def test_package_still_imports() -> None:
     assert manufacturing_intelligence.__version__ == "0.1.0"
+
+
+def test_cli_outside_repo_tests_use_managed_interpreter() -> None:
+    """Subprocess CLIs must use sys.executable, not PATH python3 (CI installs only in .venv)."""
+    tests_dir = project_root() / "tests" / "unit"
+    offenders: list[str] = []
+    for path in sorted(tests_dir.glob("test_*_pipeline.py")):
+        text = path.read_text(encoding="utf-8")
+        if "test_cli_works_outside_repository_root" not in text:
+            continue
+        if '"python3"' in text:
+            offenders.append(path.name)
+    assert not offenders, offenders
