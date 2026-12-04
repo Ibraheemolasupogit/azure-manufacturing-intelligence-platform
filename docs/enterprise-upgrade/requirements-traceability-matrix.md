@@ -10,7 +10,7 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **M00** | Independent audit | §77 | M00/M00B reports; validate-all history | Formal coordinator sign-off | UPGRADE-M00/M00B | Audit + M00B matrix | COMPLETE |
 | **M01** | Charter & foundation | §77 | Hist M1 scaffold; partial docs | Enterprise charter, evidence standards | **UPGRADE-M02** | Charter, governance, AGENTS.md | IN PROGRESS |
-| **M02** | Domain contracts | §77 | `schemas.py`, `data-contracts.md` partial | Typed entity completeness | UPGRADE-M03 | Contract tests | PLANNED |
+| **M02** | Domain contracts | §77 | `domain/`, `schemas.py`, `data-contracts.md` | M04 logical entity datasets | UPGRADE-M03 | Contract tests | **PARTIAL** (M03 local) |
 | **M03** | Synthetic ecosystem + faults | §77, §16 | Hist M2 generators | Fault catalogue, reliability entities | UPGRADE-M04 | Manifests, scenario tests | PLANNED |
 | **M04** | Governed ingestion | §77 | Hist M3 ingestion pipeline | Medallion naming | — (core credited) | validate-ingestion | **CREDITED** |
 | **M05** | Streaming foundation | §77 | Architecture refs only | Replay/dedup/late events | UPGRADE-M06 | Simulator tests | PLANNED |

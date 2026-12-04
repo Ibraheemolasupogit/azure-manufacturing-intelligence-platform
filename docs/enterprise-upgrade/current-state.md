@@ -1,35 +1,35 @@
 # Enterprise Upgrade — Current State
 
-_Last updated: UPGRADE-M02A assurance pass._
+_Last updated: UPGRADE-M03 implementation pass._
 
 ## Baseline
 
 | Field | Value |
 | --- | --- |
-| Last accepted implementation milestone | **UPGRADE-M01B** (implementation); **UPGRADE-M02** documentation (**Conditional GO**) |
-| Accepted baseline commit | `730cc98` (`730cc9855a9fcaeadbd6d4d6fe0db31b6175d591`) |
-| Hosted CI evidence | GitHub Actions run **47427534166** — SUCCESS |
+| Last accepted implementation milestone | **UPGRADE-M02A** (documentation); **UPGRADE-M03** implemented locally pending review |
+| Accepted baseline commit | `3477334` (`34773340d045d125702ae467be3d2e6660d552cc`) |
+| Hosted CI evidence (baseline) | GitHub Actions run **47431525387** — SUCCESS |
 | Historical portfolio | Milestones **1–12** complete (documented in `docs/milestones/`) |
 
 ## Current milestone
 
-**UPGRADE-M02A** — Final roadmap assurance (documentation corrections only).
+**UPGRADE-M03** — Industrial domain contracts (Brief M02).
 
-**UPGRADE-M02** status: **Conditional GO** (coordinator); governance docs in place; **awaiting M02A sign-off** to authorise implementation.
+**Status:** Implementation complete locally; **awaiting coordinator approval** before commit and before authorising M04.
 
-**Mode:** Documentation only — **no commit/push**.
+**Mode:** Code + tests + docs — **no commit/push**.
 
-## Completed upgrade artefacts (M00–M02)
+## Completed upgrade artefacts (M00–M03)
 
 - M00 / M00B assessments (external downloads; not duplicated in repo)
 - `docs/enterprise-upgrade/upgrade-m01-evidence.md`
-- M02 governance set + `AGENTS.md` + versioned master brief (see `upgrade-m02-evidence.md` / M02A)
-- Engineering baseline: `uv.lock`, `.python-version`, `docs/engineering/development-environment.md`
+- M02 governance set + `AGENTS.md` + versioned master brief
+- `docs/enterprise-upgrade/upgrade-m02-evidence.md` / M02A assurance
+- **UPGRADE-M03:** `src/manufacturing_intelligence/domain/`, contract tests, `upgrade-m03-evidence.md`
 
 ## Outstanding work
 
-- Coordinator sign-off on **M02A** assurance
-- **UPGRADE-M03** implementation (domain contracts) — **not started** (NO-GO until M02A accepted)
+- Coordinator sign-off on **UPGRADE-M03**
 - **CR-2:** explicit `data/raw` regeneration policy **required before UPGRADE-M04**
 - **RB-1:** Azure / Microsoft Foundry authorisation before UPGRADE-M26 live work
 - README predictive-maintenance wording (CR-4)
@@ -43,14 +43,14 @@ _Last updated: UPGRADE-M02A assurance pass._
 
 ## Next milestone
 
-**UPGRADE-M03** — Industrial domain contracts (Brief M02).
+**UPGRADE-M04** — Synthetic fault injection and failure entities (Brief M03) — **NO-GO** until M03 accepted and CR-2 resolved.
 
 **Required reading for next session:**
 
 1. This file
-2. [enterprise-upgrade-roadmap.md](./enterprise-upgrade-roadmap.md) — M03 row
-3. [implementation-governance.md](./implementation-governance.md)
-4. [docs/engineering/data-contracts.md](../engineering/data-contracts.md)
+2. [upgrade-m03-evidence.md](./upgrade-m03-evidence.md)
+3. [docs/domain/industrial-entity-contracts.md](../domain/industrial-entity-contracts.md)
+4. [implementation-governance.md](./implementation-governance.md) — Gate 0 / CR-2
 
 ## Vertical slice reminder (Release 1)
 

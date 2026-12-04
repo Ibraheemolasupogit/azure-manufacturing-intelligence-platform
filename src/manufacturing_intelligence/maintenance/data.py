@@ -11,6 +11,7 @@ import pandas as pd  # type: ignore[import-untyped]
 
 from manufacturing_intelligence.common.exceptions import DataContractError
 from manufacturing_intelligence.common.hashing import sha256_file
+from manufacturing_intelligence.domain.measurements import PORTFOLIO_SENSOR_UNITS
 from manufacturing_intelligence.maintenance.config import MaintenanceConfig
 
 EQUIPMENT_REQUIRED_COLUMNS = {
@@ -48,7 +49,7 @@ PRODUCTION_REQUIRED_COLUMNS = {
     "operating_status",
 }
 
-UNIT_BY_SENSOR_TYPE = {"vibration": "mm_s", "temperature": "celsius"}
+UNIT_BY_SENSOR_TYPE = PORTFOLIO_SENSOR_UNITS
 
 
 @dataclass(frozen=True)

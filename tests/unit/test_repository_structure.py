@@ -44,6 +44,7 @@ def test_required_package_boundaries_exist() -> None:
     root = project_root()
     packages = [
         "common",
+        "domain",
         "data_generation",
         "ingestion",
         "validation",

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from manufacturing_intelligence.domain.measurements import canonical_unit, expected_sensor_unit
 from manufacturing_intelligence.validation.result import LoadedRecord, ValidationIssue
 
 
@@ -221,8 +222,10 @@ def _validate_equipment(
             "OUT_OF_RANGE",
             "Runtime values must be non-negative",
         )
-    expected_unit = "mm_s" if record.get("sensor_type") == "vibration" else "celsius"
-    if record.get("measurement_unit") != expected_unit:
+    sensor_type = str(record.get("sensor_type"))
+    expected_unit = expected_sensor_unit(sensor_type)
+    actual_unit = canonical_unit(str(record.get("measurement_unit")))
+    if expected_unit is None or actual_unit != expected_unit:
         _append(
             issues,
             loaded,

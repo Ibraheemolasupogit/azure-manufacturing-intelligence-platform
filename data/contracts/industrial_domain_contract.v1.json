@@ -1,0 +1,61 @@
+{
+  "contract_name": "industrial_domain",
+  "contract_version": "1.0.0",
+  "raw_dataset_schema_version": "1.0.0",
+  "timestamp_convention": "UTC ISO-8601 with Z suffix at rest",
+  "enterprise": "Meridian Manufacturing Group",
+  "hierarchy_levels": [
+    "enterprise_group",
+    "region",
+    "plant",
+    "production_area",
+    "production_line",
+    "machine",
+    "component",
+    "sensor"
+  ],
+  "portfolio_identifier_patterns": {
+    "plant_id": "^PLANT-\\d{2}$",
+    "line_id": "^LINE-\\d{2}-\\d{2}$",
+    "machine_id": "^MACH-\\d{2}-\\d{2}-\\d{2}$"
+  },
+  "line_id_field_crosswalk": {
+    "production_events": "production_line_id",
+    "equipment_health": "line_id",
+    "quality_checks": "line_id"
+  },
+  "portfolio_sensor_units": {
+    "vibration": "mm_s",
+    "temperature": "celsius"
+  },
+  "factory_reference_sensor_units": {
+    "vibration": "mm_s",
+    "temperature": "celsius",
+    "pressure": "kpa",
+    "rpm": "rpm"
+  },
+  "raw_datasets": {
+    "production_events": {
+      "domain_entity": "ProductionEvent",
+      "logical_owner": "production_operations"
+    },
+    "equipment_health": {
+      "domain_entity": "TelemetryReading",
+      "logical_owner": "maintenance"
+    },
+    "quality_checks": {
+      "domain_entity": "QualityObservation",
+      "logical_owner": "quality"
+    }
+  },
+  "logical_entities_m04": [
+    "OperatingState",
+    "FaultObservation",
+    "FailureEvent",
+    "MaintenanceEvent"
+  ],
+  "backward_compatibility": {
+    "breaking_change_requires": "coordinator data-version policy (CR-2)",
+    "tracked_raw_schema_version": "1.0.0"
+  }
+}
