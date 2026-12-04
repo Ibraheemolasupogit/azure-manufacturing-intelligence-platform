@@ -1,8 +1,8 @@
 # Manufacturing Platform Charter
 
-**Repository:** `azure-manufacturing-intelligence-platform`  
-**Charter version:** UPGRADE-M02 (documentation baseline)  
-**Authoritative scope:** [manufacturing-master-brief.txt](./manufacturing-master-brief.txt) (verbatim reference)  
+**Repository:** `azure-manufacturing-intelligence-platform`
+**Charter version:** UPGRADE-M02 (documentation baseline)
+**Authoritative scope:** [manufacturing-master-brief.txt](./manufacturing-master-brief.txt) (verbatim reference)
 **Historical portfolio:** Milestones 1–12 (immutable documentation under `docs/milestones/`)
 
 ---
@@ -21,11 +21,11 @@ The reference scenario is a **multi-site manufacturing enterprise** (synthetic-o
 
 Business problems addressed:
 
-- Fragmented operational data blocking constraint identification and risk anticipation  
-- Equipment degradation and unplanned downtime  
-- Quality drift and defect risk  
-- Supply-chain and inventory exposure  
-- Slow, inconsistent engineering and maintenance decisions  
+- Fragmented operational data blocking constraint identification and risk anticipation
+- Equipment degradation and unplanned downtime
+- Quality drift and defect risk
+- Supply-chain and inventory exposure
+- Slow, inconsistent engineering and maintenance decisions
 
 All portfolio evidence today is **local-first, synthetic, and non-production**. Live plant, customer, or employee data must never enter the repository.
 
@@ -49,11 +49,11 @@ All portfolio evidence today is **local-first, synthetic, and non-production**. 
 
 ## Strategic objectives
 
-1. **Preserve** repository identity, git history, and Milestones 1–12 evidence.  
-2. **Close gaps** against the master brief (Parts I–XVIII) with labelled outcomes: implemented, simulated, planned, design-only, blocked.  
-3. **Balance** DS, MLE, and AI Engineering depth on one shared data foundation.  
-4. **Deliver** an early integrated vertical slice (Release 1 in brief §84) before broad agent or cloud work.  
-5. **Maintain** local reproducibility; no live cloud spend without explicit coordinator authorisation.  
+1. **Preserve** repository identity, git history, and Milestones 1–12 evidence.
+2. **Close gaps** against the master brief (Parts I–XVIII) with labelled outcomes: implemented, simulated, planned, design-only, blocked.
+3. **Balance** DS, MLE, and AI Engineering depth on one shared data foundation.
+4. **Deliver** an early integrated vertical slice (Release 1 in brief §84) before broad agent or cloud work.
+5. **Maintain** local reproducibility; no live cloud spend without explicit coordinator authorisation.
 6. **Integrate** Microsoft FrontierWeekHack **patterns** with attribution—not blind code merge.
 
 ---
@@ -62,14 +62,14 @@ All portfolio evidence today is **local-first, synthetic, and non-production**. 
 
 ### In scope (programme)
 
-- Industrial data foundation (batch + simulated streaming), KPIs, applied statistics, industrial ML, simulation/optimisation pilots, GenAI/agents (local then gated cloud), MLOps/AgentOps, Azure reference engineering, enterprise acceptance artefacts.  
+- Industrial data foundation (batch + simulated streaming), KPIs, applied statistics, industrial ML, simulation/optimisation pilots, GenAI/agents (local then gated cloud), MLOps/AgentOps, Azure reference engineering, enterprise acceptance artefacts.
 - UPGRADE milestones documented in [enterprise-upgrade-roadmap.md](./enterprise-upgrade-roadmap.md).
 
 ### Explicit exclusions (unless coordinator approves)
 
-- Repository rename (eventual name in brief §1 is **deferred**).  
-- Live Azure deployment, Foundry subscription usage, or MCP production endpoints.  
-- Real OT/IT connectivity, production Power BI/Fabric publishing, or external LLM calls in portfolio evidence runs.  
+- Repository rename (eventual name in brief §1 is **deferred**).
+- Live Azure deployment, Foundry subscription usage, or MCP production endpoints.
+- Real OT/IT connectivity, production Power BI/Fabric publishing, or external LLM calls in portfolio evidence runs.
 - Replacing historical Milestone 1–12 manifests or regenerating tracked `data/raw/` without a **data versioning policy**.
 
 ---
@@ -90,32 +90,32 @@ All pillars **consume the same governed data plane** (`data/raw` → `data/inter
 
 Programme success (not single-milestone):
 
-- Every master-brief milestone **M00–M51** has disposition and target UPGRADE mapping ([requirements-traceability-matrix.md](./requirements-traceability-matrix.md)).  
-- Release 1 vertical slice demonstrates: telemetry → ingestion → KPIs → anomaly → **validated** failure risk → grounded diagnosis artefact → **human-reviewed** maintenance proposal.  
-- Principal ML workloads have held-out metrics and calibration evidence (brief Phase C gate).  
-- Agent workflows demonstrate grounding, abstention, tool contracts, and approval boundaries before cloud agents (brief Phase E gate).  
+- Every master-brief milestone **M00–M51** has disposition and target UPGRADE mapping ([requirements-traceability-matrix.md](./requirements-traceability-matrix.md)).
+- Release 1 vertical slice demonstrates: telemetry → ingestion → KPIs → anomaly → **validated** failure risk → grounded diagnosis artefact → **human-reviewed** maintenance proposal.
+- Principal ML workloads have held-out metrics and calibration evidence (brief Phase C gate).
+- Agent workflows demonstrate grounding, abstention, tool contracts, and approval boundaries before cloud agents (brief Phase E gate).
 - Portfolio claims match engineering docs (address TD-4 README overclaim).
 
 ---
 
 ## Engineering principles
 
-1. **Inspect → bounded milestone → implement → test → review → evidence → stop** (brief §76).  
-2. **Manifest + lineage + `validate-existing-run`** for every pipeline domain.  
-3. **Chronological, leakage-safe** evaluation for time-series and failure modelling.  
-4. **CI isolation**: mutating runs under `.generated/ci/` only (UPGRADE-M01A).  
-5. **Python 3.11.x** engineering baseline with `uv.lock` (UPGRADE-M01).  
-6. **No silent scope reduction** versus the master brief; consolidations retain traceability.  
+1. **Inspect → bounded milestone → implement → test → review → evidence → stop** (brief §76).
+2. **Manifest + lineage + `validate-existing-run`** for every pipeline domain.
+3. **Chronological, leakage-safe** evaluation for time-series and failure modelling.
+4. **CI isolation**: mutating runs under `.generated/ci/` only (UPGRADE-M01A).
+5. **Python 3.11.x** engineering baseline with `uv.lock` (UPGRADE-M01).
+6. **No silent scope reduction** versus the master brief; consolidations retain traceability.
 7. **Minimal diff** per milestone; no drive-by refactors.
 
 ---
 
 ## Governance and safety
 
-- Milestone lifecycle and gates: [implementation-governance.md](./implementation-governance.md).  
-- Manual **commit and push** by coordinator unless explicitly delegated.  
-- **Cloud authorisation** required for UPGRADE-M26+ live Foundry/Azure (RB-1).  
-- Agent safety: deterministic guardrails today; expanded HITL and red-team milestones planned.  
+- Milestone lifecycle and gates: [implementation-governance.md](./implementation-governance.md).
+- Manual **commit and push** by coordinator unless explicitly delegated.
+- **Cloud authorisation** required for UPGRADE-M26+ live Foundry/Azure (RB-1).
+- Agent safety: deterministic guardrails today; expanded HITL and red-team milestones planned.
 - Synthetic-data boundary: [docs/release/synthetic-data-boundary.md](../release/synthetic-data-boundary.md).
 
 ---

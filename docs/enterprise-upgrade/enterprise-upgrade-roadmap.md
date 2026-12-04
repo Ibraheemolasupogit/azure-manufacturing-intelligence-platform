@@ -2,17 +2,17 @@
 
 Reconciles the master brief **M00–M51** (52 milestones, Phases A–G) with **UPGRADE-M##** implementation IDs. Historical **Milestone 1–12** documentation is immutable; new work uses the UPGRADE namespace.
 
-**Authoritative brief:** [manufacturing-master-brief.txt](./manufacturing-master-brief.txt)  
+**Authoritative brief:** [manufacturing-master-brief.txt](./manufacturing-master-brief.txt)
 **Traceability:** [requirements-traceability-matrix.md](./requirements-traceability-matrix.md)
 
 ---
 
 ## Roadmap principles
 
-1. Credit implemented brief items (e.g. Brief M04 ≈ Hist M3 ingestion) without re-building.  
-2. **No enterprise ML or agent claims** until Phase A′ gate (data trust + engineering reproducibility + labelled failure path).  
-3. **Release 1 vertical slice** (UPGRADE-M11) before Foundry spend.  
-4. **UPGRADE-M16** and **UPGRADE-M17** explicitly deliver Brief **M16** (quality ML) and **M17** (computer vision)—not folded into other milestones.  
+1. Credit implemented brief items (e.g. Brief M04 ≈ Hist M3 ingestion) without re-building.
+2. **No enterprise ML or agent claims** until Phase A′ gate (data trust + engineering reproducibility + labelled failure path).
+3. **Release 1 vertical slice** (UPGRADE-M11) before Foundry spend.
+4. **UPGRADE-M16** and **UPGRADE-M17** explicitly deliver Brief **M16** (quality ML) and **M17** (computer vision)—not folded into other milestones.
 5. Consolidation is allowed when brief §83 permits; RTM retains original IDs.
 
 ---
@@ -178,9 +178,9 @@ No circular dependencies: agents (E′) depend on ML gates (C′); cloud (M26/M3
 
 Each UPGRADE implementation milestone must add or update:
 
-- `docs/enterprise-upgrade/upgrade-mNN-evidence.md` (inputs, methodology, validation, git status, GO/NO-GO)  
-- Tests and manifests per domain pattern  
-- Explicit **implemented / simulated / planned** labelling in user-facing docs when behaviour changes  
+- `docs/enterprise-upgrade/upgrade-mNN-evidence.md` (inputs, methodology, validation, git status, GO/NO-GO)
+- Tests and manifests per domain pattern
+- Explicit **implemented / simulated / planned** labelling in user-facing docs when behaviour changes
 
 ---
 

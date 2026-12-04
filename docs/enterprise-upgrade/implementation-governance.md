@@ -53,32 +53,32 @@ Do **not** run full redundant `validate-all` on every doc-only edit unless struc
 
 ## Evidence integrity
 
-- Do not modify committed historical milestone outputs under `outputs/`, `data/`, `reports/` except in milestones explicitly authorised to version synthetic data.  
-- CI profiles write only under `.generated/ci/`.  
-- Each milestone adds `docs/enterprise-upgrade/upgrade-mNN-evidence.md` with: inputs, commands, results, git SHA, blockers.  
+- Do not modify committed historical milestone outputs under `outputs/`, `data/`, `reports/` except in milestones explicitly authorised to version synthetic data.
+- CI profiles write only under `.generated/ci/`.
+- Each milestone adds `docs/enterprise-upgrade/upgrade-mNN-evidence.md` with: inputs, commands, results, git SHA, blockers.
 - Capability labels: **implemented / simulated / planned / design-only / blocked**.
 
 ---
 
 ## Security and cloud authorisation
 
-- No Terraform apply, Bicep deploy, Azure subscription operations, or Foundry API keys in repo.  
-- **RB-1:** Azure/Foundry milestones require written coordinator approval + FinOps checklist (UPGRADE-M30).  
+- No Terraform apply, Bicep deploy, Azure subscription operations, or Foundry API keys in repo.
+- **RB-1:** Azure/Foundry milestones require written coordinator approval + FinOps checklist (UPGRADE-M30).
 - Secrets: never commit `.env`, credentials, or real operational data.
 
 ---
 
 ## Manual commit / push policy
 
-- Agents **do not** `git commit` or `git push` unless the user explicitly requests in the milestone charter.  
+- Agents **do not** `git commit` or `git push` unless the user explicitly requests in the milestone charter.
 - Coordinator reviews diff and hosted CI before closing milestones.
 
 ---
 
 ## Architecture decision records
 
-- New decisions: `docs/trade-offs/ADR-NNNN-*.md`.  
-- Supersede historical ADRs in `outputs/architecture/` only with linkage.  
+- New decisions: `docs/trade-offs/ADR-NNNN-*.md`.
+- Supersede historical ADRs in `outputs/architecture/` only with linkage.
 - Conflicts logged in RTM **Coordinator review** → ADR before implementation.
 
 ---
@@ -87,16 +87,16 @@ Do **not** run full redundant `validate-all` on every doc-only edit unless struc
 
 Significant scope consolidations (brief §83) require:
 
-1. RTM row update with original brief ID preserved.  
+1. RTM row update with original brief ID preserved.
 2. Short trade-off note in `docs/trade-offs/` or milestone evidence **Decisions** section.
 
 ---
 
 ## Context management
 
-- **Continuation:** [current-state.md](./current-state.md) — read first each session.  
-- **Full brief:** only when milestone scope requires; prefer charter/roadmap/RTM.  
-- **Safe reset checkpoints:** after M02, M11, M26 (see roadmap).  
+- **Continuation:** [current-state.md](./current-state.md) — read first each session.
+- **Full brief:** only when milestone scope requires; prefer charter/roadmap/RTM.
+- **Safe reset checkpoints:** after M02, M11, M26 (see roadmap).
 - On context pressure (~70%): finish coherent doc package, update `current-state.md`, stop.
 
 ---

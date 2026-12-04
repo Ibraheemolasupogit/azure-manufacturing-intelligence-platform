@@ -4,9 +4,9 @@ Integrates learnings from **[Microsoft FrontierWeekHack — factory](https://git
 
 **Verified upstream scope (factory README, fetched 2025-12):**
 
-- **Scenario:** TireForge Industries — five machines (`MX-001` … `IS-005`) with temperature, pressure, vibration, RPM.  
-- **Mission:** Detect anomalies → diagnose faults → consolidated health report.  
-- **Challenge order:** Setup (Foundry deploy) → Build agents → Monitor (App Insights) → Evaluate (LLM-as-judge) → Production workflow / orchestration.  
+- **Scenario:** TireForge Industries — five machines (`MX-001` … `IS-005`) with temperature, pressure, vibration, RPM.
+- **Mission:** Detect anomalies → diagnose faults → consolidated health report.
+- **Challenge order:** Setup (Foundry deploy) → Build agents → Monitor (App Insights) → Evaluate (LLM-as-judge) → Production workflow / orchestration.
 - **Key pattern:** `check_thresholds` tool grounds anomaly agent in machine specs.
 
 This document does **not** assert unpublished upstream file paths or SDK versions beyond public README content.
@@ -25,7 +25,7 @@ This document does **not** assert unpublished upstream file paths or SDK version
 | Prerequisites: Azure subscription, Contributor + Foundry User, Python 3.10+, Azure CLI | Explains RB-1 blocker for live milestones |
 | Docs hub: `microsoft.github.io/FrontierWeekHack` | External reference only |
 
-**Reuse from parent:** challenge ordering, observability/eval/orchestration **concepts**, SDK documentation links.  
+**Reuse from parent:** challenge ordering, observability/eval/orchestration **concepts**, SDK documentation links.
 **Do not reuse without licence review:** scenario code, deploy scripts, subscription-scoped provisioning.
 
 ---
@@ -44,10 +44,10 @@ This document does **not** assert unpublished upstream file paths or SDK version
 
 ## Reusable architectural patterns (not code copy)
 
-1. **Tool-grounded detection before free-form diagnosis** — aligns with brief §81 and TD-2.  
-2. **Build → monitor → evaluate → deploy** sequencing — reflected in [enterprise-upgrade-roadmap.md](./enterprise-upgrade-roadmap.md) Phase E′.  
-3. **Human-in-the-loop for critical maintenance actions** — UPGRADE-M23.  
-4. **Confidence thresholds and escalation** — agent policy design for M22+.  
+1. **Tool-grounded detection before free-form diagnosis** — aligns with brief §81 and TD-2.
+2. **Build → monitor → evaluate → deploy** sequencing — reflected in [enterprise-upgrade-roadmap.md](./enterprise-upgrade-roadmap.md) Phase E′.
+3. **Human-in-the-loop for critical maintenance actions** — UPGRADE-M23.
+4. **Confidence thresholds and escalation** — agent policy design for M22+.
 
 ---
 
@@ -66,9 +66,9 @@ This document does **not** assert unpublished upstream file paths or SDK version
 
 ## Existing repository capabilities
 
-- Governed ingestion and equipment-health pipelines (Hist M3/M7).  
-- Threshold analysis and heuristic risk scoring (interim until UPGRADE-M10).  
-- Deterministic GenAI evidence path (Hist M9) — **simulated** grounding.  
+- Governed ingestion and equipment-health pipelines (Hist M3/M7).
+- Threshold analysis and heuristic risk scoring (interim until UPGRADE-M10).
+- Deterministic GenAI evidence path (Hist M9) — **simulated** grounding.
 - Azure architecture mapping including Foundry **reference** (Hist M11).
 
 ---
@@ -87,16 +87,16 @@ This document does **not** assert unpublished upstream file paths or SDK version
 
 ## Attribution and licensing
 
-- Microsoft FrontierWeekHack is **separate upstream IP** (Microsoft).  
-- Preserve provenance in documentation; add licence/NOTICE entries **before** importing any upstream source files.  
+- Microsoft FrontierWeekHack is **separate upstream IP** (Microsoft).
+- Preserve provenance in documentation; add licence/NOTICE entries **before** importing any upstream source files.
 - Portfolio engineering remains **original implementation** on the governed local data plane.
 
 ---
 
 ## Safety and evaluation requirements
 
-- No agent milestone closes without: grounded citations or tool traces, abstention cases, and regression eval.  
-- Factory’s warning on hallucinated diagnoses applies directly: maintenance proposals require **UPGRADE-M23** approval records.  
+- No agent milestone closes without: grounded citations or tool traces, abstention cases, and regression eval.
+- Factory’s warning on hallucinated diagnoses applies directly: maintenance proposals require **UPGRADE-M23** approval records.
 - Live multi-agent workflows require **UPGRADE-M24** red-team pass before M26 cloud exposure.
 
 ---

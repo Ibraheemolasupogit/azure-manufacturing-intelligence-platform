@@ -21,24 +21,24 @@ _Last updated: UPGRADE-M02A assurance pass._
 
 ## Completed upgrade artefacts (M00–M02)
 
-- M00 / M00B assessments (external downloads; not duplicated in repo)  
-- `docs/enterprise-upgrade/upgrade-m01-evidence.md`  
-- M02 governance set + `AGENTS.md` + versioned master brief (see `upgrade-m02-evidence.md` / M02A)  
+- M00 / M00B assessments (external downloads; not duplicated in repo)
+- `docs/enterprise-upgrade/upgrade-m01-evidence.md`
+- M02 governance set + `AGENTS.md` + versioned master brief (see `upgrade-m02-evidence.md` / M02A)
 - Engineering baseline: `uv.lock`, `.python-version`, `docs/engineering/development-environment.md`
 
 ## Outstanding work
 
-- Coordinator sign-off on **M02A** assurance  
-- **UPGRADE-M03** implementation (domain contracts) — **not started** (NO-GO until M02A accepted)  
-- **CR-2:** explicit `data/raw` regeneration policy **required before UPGRADE-M04**  
-- **RB-1:** Azure / Microsoft Foundry authorisation before UPGRADE-M26 live work  
+- Coordinator sign-off on **M02A** assurance
+- **UPGRADE-M03** implementation (domain contracts) — **not started** (NO-GO until M02A accepted)
+- **CR-2:** explicit `data/raw` regeneration policy **required before UPGRADE-M04**
+- **RB-1:** Azure / Microsoft Foundry authorisation before UPGRADE-M26 live work
 - README predictive-maintenance wording (CR-4)
 
 ## Known constraints
 
-- Synthetic data only; no production OT/IT  
-- Foundry/cloud milestones **BLOCKED** until explicit approval  
-- Manual commit/push by coordinator  
+- Synthetic data only; no production OT/IT
+- Foundry/cloud milestones **BLOCKED** until explicit approval
+- Manual commit/push by coordinator
 - Python 3.11.x enforced (`requires-python >=3.11,<3.12`)
 
 ## Next milestone
@@ -47,9 +47,9 @@ _Last updated: UPGRADE-M02A assurance pass._
 
 **Required reading for next session:**
 
-1. This file  
-2. [enterprise-upgrade-roadmap.md](./enterprise-upgrade-roadmap.md) — M03 row  
-3. [implementation-governance.md](./implementation-governance.md)  
+1. This file
+2. [enterprise-upgrade-roadmap.md](./enterprise-upgrade-roadmap.md) — M03 row
+3. [implementation-governance.md](./implementation-governance.md)
 4. [docs/engineering/data-contracts.md](../engineering/data-contracts.md)
 
 ## Vertical slice reminder (Release 1)

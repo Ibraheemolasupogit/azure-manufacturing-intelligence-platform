@@ -16,16 +16,16 @@ Documentation and planning only. No application, dependency, pipeline, or histor
 | Existing roadmap | `docs/roadmap.md` (Hist M1–12) | Referenced |
 | Microsoft factory README | `raw.githubusercontent.com/.../factory/README.md` | Fetched read-only |
 
-**Approved baseline commit:** `730cc9855a9fcaeadbd6d4d6fe0db31b6175d591`  
+**Approved baseline commit:** `730cc9855a9fcaeadbd6d4d6fe0db31b6175d591`
 **Hosted CI reference:** run `47427534166` (SUCCESS per coordinator brief)
 
 ## Reconciliation methodology
 
-1. Preserved master brief verbatim under `docs/enterprise-upgrade/`.  
-2. Mapped all **52** brief milestones M00–M51 to disposition + UPGRADE target in RTM.  
-3. Resolved **UPGRADE-M16** / **UPGRADE-M17** as explicit delivery IDs for Brief **M16** (quality ML) and **M17** (CV), not merged into other milestones.  
-4. Aligned UPGRADE-M02 with Brief **M01** foundation (charter), diverging from M00 §15 provisional “M02 = anomaly” label — recorded in roadmap departure log.  
-5. Sequenced Release 1 vertical slice as **UPGRADE-M11** after M05/M07/M10 minimum.  
+1. Preserved master brief verbatim under `docs/enterprise-upgrade/`.
+2. Mapped all **52** brief milestones M00–M51 to disposition + UPGRADE target in RTM.
+3. Resolved **UPGRADE-M16** / **UPGRADE-M17** as explicit delivery IDs for Brief **M16** (quality ML) and **M17** (CV), not merged into other milestones.
+4. Aligned UPGRADE-M02 with Brief **M01** foundation (charter), diverging from M00 §15 provisional “M02 = anomaly” label — recorded in roadmap departure log.
+5. Sequenced Release 1 vertical slice as **UPGRADE-M11** after M05/M07/M10 minimum.
 6. Recorded Microsoft Factory as pattern source; no upstream code import.
 
 ## Coverage results
@@ -65,8 +65,8 @@ See RTM: CR-1 rename, CR-2 data/raw regeneration, CR-3 Foundry vs local-first, C
 
 ## Remaining blockers
 
-- Coordinator acceptance of M02 documentation (this milestone).  
-- Explicit policy for synthetic data versioning before UPGRADE-M04.  
+- Coordinator acceptance of M02 documentation (this milestone).
+- Explicit policy for synthetic data versioning before UPGRADE-M04.
 - Azure/Foundry authorisation before UPGRADE-M26.
 
 ## Recommended next milestone
@@ -118,14 +118,14 @@ Expect new/untracked files under `docs/enterprise-upgrade/`, `docs/trade-offs/`,
 
 ### Traceability coverage
 
-- **52/52** brief milestones in RTM (unchanged).  
+- **52/52** brief milestones in RTM (unchanged).
 - Consolidation to **35 UPGRADE delivery IDs** does not drop brief rows; **CREDITED** hist work + **PLANNED/GAP** targets preserve material scope.
 
 ### Dependency integrity summary
 
-- **Circular:** none.  
-- **Undefined IDs:** none in roadmap/governance/RTM cross-refs.  
-- **Duplicate UPGRADE IDs:** none (35 distinct delivery IDs).  
+- **Circular:** none.
+- **Undefined IDs:** none in roadmap/governance/RTM cross-refs.
+- **Duplicate UPGRADE IDs:** none (35 distinct delivery IDs).
 - **Order:** M04→M10→M11; M11 precedes M15/M21/M23 on the agent-depth chain; ingestion credited via Hist M3.
 
 ### M11 prerequisite resolution
@@ -167,9 +167,9 @@ docs/trade-offs/README.md
 
 ### Remaining blockers
 
-- Coordinator sign-off on **M02A**  
-- **CR-2** before UPGRADE-M04  
-- **RB-1** before UPGRADE-M26  
+- Coordinator sign-off on **M02A**
+- **CR-2** before UPGRADE-M04
+- **RB-1** before UPGRADE-M26
 - Commit/push not performed
 
 ### M02A GO / NO-GO

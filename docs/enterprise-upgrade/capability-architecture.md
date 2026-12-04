@@ -42,7 +42,7 @@ flowchart TB
   GOV --> AZ
 ```
 
-**Existing:** Multi-plant `MACH-*` entities in synthetic generators; batch ingestion to `data/interim/accepted|quarantine`.  
+**Existing:** Multi-plant `MACH-*` entities in synthetic generators; batch ingestion to `data/interim/accepted|quarantine`.
 **Target:** Asset hierarchies aligned with optional TireForge `MX-*` catalog; streaming replay layer; named data products (Brief M06).
 
 ---
