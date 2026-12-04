@@ -10,7 +10,6 @@ from typing import Any
 
 from manufacturing_intelligence.common.exceptions import PipelineExecutionError
 from manufacturing_intelligence.common.hashing import sha256_file
-from manufacturing_intelligence.common.paths import project_root
 from manufacturing_intelligence.data_generation.schemas import SCHEMAS
 from manufacturing_intelligence.ingestion.config import IngestionConfig, load_ingestion_config
 from manufacturing_intelligence.ingestion.discovery import discover_sources
@@ -55,6 +54,7 @@ def run_ingestion(
     *,
     input_directory: Path | None = None,
     output_directory: Path | None = None,
+    report_directory: Path | None = None,
     mode: str | None = None,
     overwrite: bool = False,
 ) -> IngestionResult:
@@ -63,6 +63,7 @@ def run_ingestion(
         load_ingestion_config(config_path),
         input_directory=input_directory,
         output_directory=output_directory,
+        report_directory=report_directory,
         mode=mode,
         overwrite=overwrite,
     )
@@ -300,7 +301,10 @@ def _publish_outputs(
     write_json(metadata_dir / "data-quality-report.json", quality_report)
     write_json(metadata_dir / "lineage-records.json", lineage_records)
     if config.reporting.write_quality_report:
-        write_markdown_report(project_root() / "reports" / "data_quality_report.md", quality_report)
+        write_markdown_report(
+            config.reporting.report_directory / "data_quality_report.md",
+            quality_report,
+        )
     return IngestionResult(
         ingestion_run_id=ingestion_run_id,
         output_directory=output_dir,
@@ -316,10 +320,15 @@ def _with_overrides(
     *,
     input_directory: Path | None,
     output_directory: Path | None,
+    report_directory: Path | None,
     mode: str | None,
     overwrite: bool,
 ) -> IngestionConfig:
     ingestion = config.ingestion
+    reporting = config.reporting
+    resolved_report_directory = (
+        report_directory.resolve() if report_directory is not None else reporting.report_directory
+    )
     return IngestionConfig(
         config_path=config.config_path,
         ingestion=type(ingestion)(
@@ -336,7 +345,13 @@ def _with_overrides(
             expected_datasets=ingestion.expected_datasets,
         ),
         validation=config.validation,
-        reporting=config.reporting,
+        reporting=type(reporting)(
+            report_directory=resolved_report_directory,
+            include_record_examples=reporting.include_record_examples,
+            maximum_error_examples=reporting.maximum_error_examples,
+            write_lineage=reporting.write_lineage,
+            write_quality_report=reporting.write_quality_report,
+        ),
     )
 
 

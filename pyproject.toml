@@ -7,7 +7,7 @@ name = "azure-manufacturing-intelligence-platform"
 version = "0.1.0"
 description = "Local-first Azure-mapped manufacturing operations and supply-chain intelligence platform."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.12"
 license = { text = "MIT" }
 authors = [{ name = "Azure Manufacturing Intelligence Platform Contributors" }]
 dependencies = [

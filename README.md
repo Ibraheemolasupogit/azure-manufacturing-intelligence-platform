@@ -146,13 +146,14 @@ Not implemented: live Azure integration, live Power BI/Fabric publishing, OpenAI
 
 ## Development setup
 
+Python **3.11.x** is the supported interpreter (`requires-python >=3.11,<3.12`). See [docs/engineering/development-environment.md](docs/engineering/development-environment.md) for dependency management and troubleshooting.
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-make install
+uv sync --frozen --extra dev   # or: make install
+make verify-environment
 ```
 
-The package supports Python 3.11 or newer.
+Use `make` targets so quality checks run through `.venv/bin/python`, not a global toolchain.
 
 ## Quality commands
 

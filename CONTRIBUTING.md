@@ -4,11 +4,10 @@ This project is built as a production-style portfolio repository. Contributions 
 
 ## Development workflow
 
-1. Create or activate a Python 3.11+ environment.
-2. Run `make install`.
-3. Make focused changes within the relevant package boundary.
-4. Run `make quality`.
-5. Keep generated data, caches, build artefacts, credentials, and local environment files out of source control.
+1. Install [uv](https://docs.astral.sh/uv/) and run `make install` (creates `.venv` with Python 3.11 and locked dependencies).
+2. Make focused changes within the relevant package boundary.
+3. Run `make quality` (includes environment verification). If checks fail unexpectedly, run `make verify-environment` and see `docs/engineering/development-environment.md`.
+4. Keep generated data, caches, build artefacts, credentials, and local environment files out of source control.
 
 ## Coding standards
 

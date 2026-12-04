@@ -17,12 +17,12 @@ from manufacturing_intelligence.common.exceptions import DataContractError, Pipe
 from manufacturing_intelligence.common.hashing import sha256_file
 from manufacturing_intelligence.common.paths import project_root
 from manufacturing_intelligence.ingestion.existing_run import validate_existing_run
-from manufacturing_intelligence.ingestion.pipeline import run_ingestion
+from manufacturing_intelligence.ingestion.pipeline import IngestionResult, run_ingestion
 
 
 def test_valid_tracked_data_yields_zero_quarantine_and_preserves_raw(tmp_path: Path) -> None:
     raw_hashes_before = _raw_hashes(project_root() / "data" / "raw")
-    result = run_ingestion(output_directory=tmp_path / "interim")
+    result = _run_test_ingestion(tmp_path, output_directory=tmp_path / "interim")
     raw_hashes_after = _raw_hashes(project_root() / "data" / "raw")
 
     assert result.validation_status == "success"
@@ -32,8 +32,8 @@ def test_valid_tracked_data_yields_zero_quarantine_and_preserves_raw(tmp_path: P
 
 
 def test_identical_inputs_produce_identical_outputs_and_run_id(tmp_path: Path) -> None:
-    first = run_ingestion(output_directory=tmp_path / "first")
-    second = run_ingestion(output_directory=tmp_path / "second")
+    first = _run_test_ingestion(tmp_path, output_directory=tmp_path / "first")
+    second = _run_test_ingestion(tmp_path, output_directory=tmp_path / "second")
 
     assert first.ingestion_run_id == second.ingestion_run_id
     assert _tree_bytes(first.output_directory) == _tree_bytes(second.output_directory)
@@ -47,7 +47,7 @@ def test_relevant_config_change_changes_run_id(tmp_path: Path) -> None:
         ),
     )
 
-    strict = run_ingestion(output_directory=tmp_path / "strict")
+    strict = _run_test_ingestion(tmp_path, output_directory=tmp_path / "strict")
     permissive = run_ingestion(config_path=permissive_config)
 
     assert strict.ingestion_run_id != permissive.ingestion_run_id
@@ -213,7 +213,7 @@ def test_strict_mode_fails_on_record_violation(tmp_path: Path) -> None:
 
 
 def test_existing_run_validation_detects_tampering(tmp_path: Path) -> None:
-    result = run_ingestion(output_directory=tmp_path / "interim")
+    result = _run_test_ingestion(tmp_path, output_directory=tmp_path / "interim")
     accepted_file = result.output_directory / "accepted" / "sales_orders.csv"
     with accepted_file.open("a", encoding="utf-8") as handle:
         handle.write("#tamper\n")
@@ -224,14 +224,14 @@ def test_existing_run_validation_detects_tampering(tmp_path: Path) -> None:
 
 def test_overwrite_protection_and_unrelated_file_preservation(tmp_path: Path) -> None:
     output = tmp_path / "interim"
-    run_ingestion(output_directory=output)
+    _run_test_ingestion(tmp_path, output_directory=output)
     unrelated = output / "keep_me.txt"
     unrelated.write_text("keep\n", encoding="utf-8")
 
     with pytest.raises(PipelineExecutionError, match="already exists"):
-        run_ingestion(output_directory=output)
+        _run_test_ingestion(tmp_path, output_directory=output)
 
-    run_ingestion(output_directory=output, overwrite=True)
+    _run_test_ingestion(tmp_path, output_directory=output, overwrite=True)
     assert unrelated.read_text(encoding="utf-8") == "keep\n"
 
 
@@ -305,8 +305,26 @@ def _config_for(
     )
 
 
+def _run_test_ingestion(
+    tmp_path: Path,
+    *,
+    output_directory: Path | None = None,
+    overwrite: bool = False,
+    config_path: Path | None = None,
+) -> IngestionResult:
+    if config_path is not None:
+        return run_ingestion(config_path=config_path, overwrite=overwrite)
+    out = output_directory or (tmp_path / "interim")
+    return run_ingestion(
+        output_directory=out,
+        report_directory=tmp_path / "reports",
+        overwrite=overwrite,
+    )
+
+
 def _write_config_variant(tmp_path: Path, mutate: Callable[[dict[str, Any]], object]) -> Path:
     payload = yaml.safe_load((project_root() / "configs" / "ingestion.yaml").read_text())
+    payload["reporting"]["report_directory"] = str(tmp_path / "reports")
     mutate(payload)
     path = tmp_path / "ingestion.yaml"
     path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")

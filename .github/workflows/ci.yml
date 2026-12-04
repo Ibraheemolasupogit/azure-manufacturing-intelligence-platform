@@ -13,91 +13,98 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-          cache: "pip"
+          python-version-file: .python-version
 
-      - name: Install package and development dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
+      - name: Install locked dependencies
+        run: uv sync --frozen --extra dev
+
+      - name: Verify managed environment
+        run: .venv/bin/python scripts/verify_environment.py
 
       - name: Validate repository structure
-        run: python scripts/check_structure.py
+        run: .venv/bin/python scripts/check_structure.py
 
       - name: Check formatting
-        run: ruff format --check .
+        run: .venv/bin/python -m ruff format --check .
 
       - name: Lint
-        run: ruff check .
+        run: .venv/bin/python -m ruff check .
 
       - name: Type check
-        run: mypy
+        run: .venv/bin/python -m mypy
 
       - name: Test
-        run: pytest
+        run: .venv/bin/python -m pytest
 
       - name: Run CI ingestion
         run: make ingest-ci
 
       - name: Validate CI ingestion
-        run: python -m manufacturing_intelligence.ingestion --config configs/ingestion_ci.yaml --validate-existing-run --output-directory .generated/ci/interim
+        run: .venv/bin/python -m manufacturing_intelligence.ingestion --config configs/ingestion_ci.yaml --validate-existing-run --output-directory .generated/ci/interim
 
       - name: Run CI forecast
         run: make forecast-ci
 
       - name: Validate CI forecast
-        run: python -m manufacturing_intelligence.forecasting --config configs/forecasting_ci.yaml --validate-existing-run --output-directory .generated/ci/forecasting
+        run: .venv/bin/python -m manufacturing_intelligence.forecasting --config configs/forecasting_ci.yaml --validate-existing-run --output-directory .generated/ci/forecasting
 
       - name: Run CI inventory intelligence
         run: make inventory-ci
 
       - name: Validate CI inventory intelligence
-        run: python -m manufacturing_intelligence.inventory --config configs/inventory_ci.yaml --validate-existing-run --output-directory .generated/ci/inventory
+        run: .venv/bin/python -m manufacturing_intelligence.inventory --config configs/inventory_ci.yaml --validate-existing-run --output-directory .generated/ci/inventory
 
       - name: Run CI quality analytics
         run: make quality-analytics-ci
 
       - name: Validate CI quality analytics
-        run: python -m manufacturing_intelligence.quality --config configs/quality_ci.yaml --validate-existing-run --output-directory .generated/ci/quality
+        run: .venv/bin/python -m manufacturing_intelligence.quality --config configs/quality_ci.yaml --validate-existing-run --output-directory .generated/ci/quality
 
       - name: Run CI predictive maintenance
         run: make maintenance-ci
 
       - name: Validate CI predictive maintenance
-        run: python -m manufacturing_intelligence.maintenance --config configs/maintenance_ci.yaml --validate-existing-run --output-directory .generated/ci/maintenance
+        run: .venv/bin/python -m manufacturing_intelligence.maintenance --config configs/maintenance_ci.yaml --validate-existing-run --output-directory .generated/ci/maintenance
 
       - name: Run CI monitoring
         run: make monitoring-ci
 
       - name: Validate CI monitoring
-        run: python -m manufacturing_intelligence.monitoring --config configs/monitoring_ci.yaml --validate-existing-run --output-directory .generated/ci/monitoring
+        run: .venv/bin/python -m manufacturing_intelligence.monitoring --config configs/monitoring_ci.yaml --validate-existing-run --output-directory .generated/ci/monitoring
 
       - name: Run CI GenAI assistant
         run: make genai-ci
 
       - name: Validate CI GenAI assistant
-        run: python -m manufacturing_intelligence.genai --config configs/genai_ci.yaml --validate-existing-run --output-directory .generated/ci/genai
+        run: .venv/bin/python -m manufacturing_intelligence.genai --config configs/genai_ci.yaml --validate-existing-run --output-directory .generated/ci/genai
 
       - name: Run CI dashboard outputs
         run: make dashboard-ci
 
       - name: Validate CI dashboard outputs
-        run: python -m manufacturing_intelligence.dashboard --config configs/dashboard_ci.yaml --validate-existing-run --output-directory .generated/ci/dashboard
+        run: .venv/bin/python -m manufacturing_intelligence.dashboard --config configs/dashboard_ci.yaml --validate-existing-run --output-directory .generated/ci/dashboard
 
       - name: Run CI architecture blueprint
         run: make architecture-ci
 
       - name: Validate CI architecture blueprint
-        run: python -m manufacturing_intelligence.architecture --config configs/azure_architecture_ci.yaml --validate-existing-run --output-directory .generated/ci/architecture --infra-directory .generated/ci/architecture/infra
+        run: .venv/bin/python -m manufacturing_intelligence.architecture --config configs/azure_architecture_ci.yaml --validate-existing-run --output-directory .generated/ci/architecture --infra-directory .generated/ci/architecture/infra
 
       - name: Run CI final release
         run: make release-ci
 
       - name: Validate CI final release
-        run: python -m manufacturing_intelligence.release --config configs/release_ci.yaml --validate-existing-run --output-directory .generated/ci/release
+        run: .venv/bin/python -m manufacturing_intelligence.release --config configs/release_ci.yaml --validate-existing-run --output-directory .generated/ci/release
 
       - name: Clean generated CI outputs
         run: rm -rf .generated
+    env:
+      UV_PYTHON: "3.11"

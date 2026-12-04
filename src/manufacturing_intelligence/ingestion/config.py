@@ -48,6 +48,7 @@ class ValidationSettings:
 class ReportingSettings:
     """Reporting controls."""
 
+    report_directory: Path
     include_record_examples: bool
     maximum_error_examples: int
     write_lineage: bool
@@ -135,6 +136,7 @@ def load_ingestion_config(config_path: Path | None = None) -> IngestionConfig:
             numeric_tolerance=numeric_tolerance,
         ),
         reporting=ReportingSettings(
+            report_directory=resolve_project_path(_required_str(reporting, "report_directory")),
             include_record_examples=_required_bool(reporting, "include_record_examples"),
             maximum_error_examples=_required_positive_int(reporting, "maximum_error_examples"),
             write_lineage=_required_bool(reporting, "write_lineage"),

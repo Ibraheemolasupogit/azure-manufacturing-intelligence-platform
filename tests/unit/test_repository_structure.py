@@ -26,6 +26,7 @@ def test_required_repository_documents_exist() -> None:
         "docs/business/manufacturing-use-cases.md",
         "docs/business/kpi-catalogue.md",
         "docs/engineering/development-standards.md",
+        "docs/engineering/development-environment.md",
         "docs/engineering/data-contracts.md",
         "docs/engineering/testing-strategy.md",
         "docs/milestones/milestone-1.md",

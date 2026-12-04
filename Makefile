@@ -1,10 +1,17 @@
-PYTHON ?= python3
+UV ?= uv
+VENV ?= .venv
+PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install format lint type-check test structure-check generate-data generate-data-ci validate-generation ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
 
-install:
-	$(PYTHON) -m pip install --upgrade pip
-	$(PYTHON) -m pip install -e ".[dev]"
+install: sync
+
+sync:
+	$(UV) sync --frozen --extra dev
+	@if [ "$$(uname -s)" = "Darwin" ]; then chflags -R nohidden $(VENV) 2>/dev/null || true; fi
+
+verify-environment:
+	$(PYTHON) scripts/verify_environment.py
 
 format:
 	$(PYTHON) -m ruff format .
@@ -132,7 +139,7 @@ validate-release:
 
 validate-all: validate-generation validate-ingestion validate-forecast validate-inventory validate-quality-analytics validate-maintenance validate-monitoring validate-genai validate-dashboard validate-architecture validate-release
 
-quality: structure-check lint type-check test
+quality: verify-environment structure-check lint type-check test
 
 clean:
 	rm -rf .pytest_cache .ruff_cache .mypy_cache .coverage htmlcov build dist *.egg-info

@@ -27,6 +27,7 @@ validation:
   numeric_tolerance: 0.000001
 
 reporting:
+  report_directory: reports
   include_record_examples: true
   maximum_error_examples: 10
   write_lineage: true

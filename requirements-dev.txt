@@ -1,1 +1,3 @@
+# Installs the package and [project.optional-dependencies].dev from pyproject.toml.
+# Authoritative pins: uv.lock — bootstrap with `uv sync --frozen --extra dev` or `make install`.
 -e ".[dev]"
