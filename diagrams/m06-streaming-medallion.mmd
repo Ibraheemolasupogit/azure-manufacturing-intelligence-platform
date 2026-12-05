@@ -1,0 +1,47 @@
+flowchart LR
+  subgraph sources [Governed sources]
+    TEL[M04 instrumented telemetry]
+    PROD[Portfolio production_events]
+    QC[Portfolio quality_checks]
+  end
+
+  subgraph sim [Local streaming simulator]
+    RP[Deterministic replay plan]
+    FI[Fault injection optional]
+  end
+
+  subgraph medallion [Medallion zones under .generated/]
+    BRZ[Bronze append-only raw_deliveries.jsonl]
+    SLV[Silver accepted and quarantine]
+    GLD[Gold observable products]
+  end
+
+  subgraph obs [Observability]
+    ACC[Cross-layer event accounting]
+    CKPT[Checkpoint and lineage manifests]
+  end
+
+  TEL --> RP
+  PROD --> RP
+  QC --> RP
+  RP --> FI
+  FI --> BRZ
+  BRZ --> SLV
+  SLV --> GLD
+  BRZ --> ACC
+  SLV --> ACC
+  GLD --> ACC
+  BRZ --> CKPT
+  SLV --> CKPT
+  GLD --> CKPT
+
+  subgraph future [Planned Azure mapping design-only]
+    EH[Event Hubs ingress]
+    ASA[Stream processing]
+    LH[Fabric Lakehouse gold]
+  end
+
+  FI -.-> EH
+  BRZ -.-> LH
+  SLV -.-> ASA
+  GLD -.-> LH

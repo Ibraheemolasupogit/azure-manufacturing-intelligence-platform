@@ -236,7 +236,7 @@ def test_overwrite_protection_and_unrelated_file_preservation(tmp_path: Path) ->
 
 
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
-    output = tmp_path / "interim"
+    config_path = write_isolated_cli_ingestion_config(tmp_path)
     env = os.environ.copy()
     for key in (
         "COVERAGE_PROCESS_START",
@@ -245,15 +245,15 @@ def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
         "COV_CORE_DATAFILE",
     ):
         env.pop(key, None)
+    src_path = str(project_root() / "src")
+    env["PYTHONPATH"] = os.pathsep.join([p for p in (src_path, env.get("PYTHONPATH", "")) if p])
     completed = subprocess.run(
         [
             sys.executable,
             "-m",
             "manufacturing_intelligence.ingestion",
             "--config",
-            str(project_root() / "configs" / "ingestion.yaml"),
-            "--output-directory",
-            str(output),
+            str(config_path),
             "--overwrite",
         ],
         cwd=tmp_path,
@@ -265,6 +265,18 @@ def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
 
     assert completed.returncode == 0
     assert "completed with status success" in completed.stdout
+
+
+def write_isolated_cli_ingestion_config(tmp_path: Path) -> Path:
+    """Ingestion config for CLI subprocess tests; never writes to tracked ``reports/``."""
+    root = project_root()
+    payload = yaml.safe_load((root / "configs" / "ingestion.yaml").read_text(encoding="utf-8"))
+    payload["ingestion"]["input_directory"] = str(root / "data" / "raw")
+    payload["ingestion"]["output_directory"] = str(tmp_path / "interim")
+    payload["reporting"]["report_directory"] = str(tmp_path / "reports")
+    config_path = tmp_path / "ingestion_isolated.yaml"
+    config_path.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+    return config_path
 
 
 def _copy_raw(tmp_path: Path) -> Path:

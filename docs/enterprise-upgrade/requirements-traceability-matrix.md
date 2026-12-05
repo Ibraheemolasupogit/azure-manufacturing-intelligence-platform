@@ -13,8 +13,8 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M02** | Domain contracts | §77 | `domain/`, schemas, M04 `.generated` fault entities | Tracked `data/raw` logical tables; full enterprise entity catalogue | UPGRADE-M03+ | Contract + ingestion binding | **PARTIAL** |
 | **M03** | Synthetic ecosystem + faults | §77, §16 | M2 generators; M04 fault/reliability engine (`.generated/`) | Full scenario catalogue at scale; energy/CV; tracked raw merge | UPGRADE-M04+ | Manifests, scenario coverage tests | **PARTIAL** |
 | **M04** | Governed ingestion | §77 | Hist M3 ingestion pipeline | Medallion naming | — (core credited) | validate-ingestion | **CREDITED** |
-| **M05** | Streaming foundation | §77 | Architecture refs only | Replay/dedup/late events | UPGRADE-M06 | Simulator tests | PLANNED |
-| **M06** | Curated data products | §77 | interim/accepted zones | Bronze/silver/gold products | UPGRADE-M06 | Data product manifests | PLANNED |
+| **M05** | Streaming foundation | §77 | `industrial_streaming` simulator + replay/dedup/late handling | Cloud Event Hubs runtime | UPGRADE-M06 | `test_m06_streaming_medallion.py`; `industrial-streaming-medallion.md` | **IMPLEMENTED (local)** |
+| **M06** | Curated data products | §77 | Hist M3 interim zones + M06 bronze/silver/gold under `.generated/` | Lakehouse product deployment | UPGRADE-M06 | `streaming_medallion_manifest.json`; gold telemetry JSONL | **IMPLEMENTED (local)** |
 | **M07** | OEE KPI engine | §77 | Dashboard aggregates | OEE formulas | UPGRADE-M07 | Unit-tested KPI module | GAP |
 | **M08** | Industrial EDA | §78 | Embedded reporting | Reproducible EDA module | UPGRADE-M08 | Study templates | PLANNED |
 | **M09** | SPC | §78 | Hist M6 `control_charts.py` | — | — | test_quality_pipeline | **CREDITED** |

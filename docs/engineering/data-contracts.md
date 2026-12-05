@@ -12,6 +12,7 @@ Brief **M02** industrial entities are implemented in `src/manufacturing_intellig
 | Line identifier crosswalk | `production_line_id` vs `line_id` documented in contract JSON |
 | Units | Portfolio sensors: `mm_s`, `celsius`; factory reference types documented only |
 | Logical fault/failure/maintenance entities | Generated under `.generated/fault/` (UPGRADE-M04); tracked `data/raw/` unchanged (CR-2) |
+| Streaming event envelope (M06) | `1.0.0` — `data/contracts/industrial_streaming_event_contract.v1.json`; outputs under `.generated/**/streaming/` |
 | Missing values | Empty string or null only where `nullable_fields` allows in schema registry |
 
 Milestones 2 through 9 implement deterministic synthetic raw source files, governed local ingestion into accepted and quarantined interim zones, governed demand-forecast outputs, governed inventory-intelligence outputs, governed quality-analytics outputs, governed maintenance outputs, governed monitoring outputs, and deterministic GenAI assistant evidence. These are local synthetic-data contracts only; they do not describe external customer feeds.
@@ -71,6 +72,8 @@ Ingestion metadata is written under `data/interim/_metadata/`:
 - `lineage-records.json`
 
 `make validate-ingestion` validates these metadata files and output hashes without regenerating the run.
+
+**Historical evidence isolation:** tracked `reports/data_quality_report.md` is portfolio catalogue evidence. Automation must use `configs/ingestion_ci.yaml` (`reporting.report_directory: .generated/ci/reports`). Unit tests that subprocess the ingestion CLI must isolate both `output_directory` and `report_directory` (see `write_isolated_cli_ingestion_config` in `tests/unit/test_ingestion_pipeline.py`).
 
 ## Future output contracts
 

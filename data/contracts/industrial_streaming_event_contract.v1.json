@@ -1,0 +1,44 @@
+{
+  "contract_id": "industrial_streaming_event_contract",
+  "contract_version": "1.0.0",
+  "industrial_domain_contract_version": "1.0.0",
+  "operational_event_types": [
+    "equipment_telemetry",
+    "production_event",
+    "quality_observation"
+  ],
+  "excluded_event_types": [
+    "ground_truth_label",
+    "fault_label",
+    "reliability_observation"
+  ],
+  "envelope_fields": {
+    "required": [
+      "event_id",
+      "event_type",
+      "schema_version",
+      "event_timestamp",
+      "ingestion_timestamp",
+      "source_id",
+      "asset_id",
+      "correlation_id",
+      "lineage_id",
+      "payload",
+      "payload_checksum"
+    ],
+    "optional": ["sequence_number"]
+  },
+  "bronze_policy": "append_only_no_silent_drop",
+  "silver_policy": {
+    "deduplication": "identical_payload_checksum_per_event_id",
+    "conflicting_event_id": "quarantine_with_CONFLICTING_EVENT_ID",
+    "late_arrival": "configurable_quarantine"
+  },
+  "gold_policy": "observable_telemetry_only_no_ground_truth",
+  "future_azure_mapping": {
+    "ingress": "Azure Event Hubs",
+    "bronze": "ADLS bronze path / OneLake shortcut",
+    "silver": "Azure Stream Analytics or Spark structured streaming",
+    "gold": "Fabric Lakehouse gold tables and Purview lineage"
+  }
+}

@@ -56,6 +56,12 @@ jobs:
       - name: Validate CI industrial anomaly evaluation
         run: make validate-anomaly-evaluation-ci
 
+      - name: Run CI industrial streaming and medallion pipeline
+        run: make industrial-streaming-ci
+
+      - name: Validate CI industrial streaming run
+        run: make validate-industrial-streaming-ci
+
       - name: Run CI ingestion
         run: make ingest-ci
 

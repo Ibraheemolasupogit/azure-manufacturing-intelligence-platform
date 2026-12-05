@@ -1,0 +1,30 @@
+industrial_streaming:
+  profile_version: "2026.12-upgrade-m06a-assurance"
+  random_seed: 2026120510
+  output_directory: .generated/streaming_m06a_assurance
+  overwrite: true
+
+  sources:
+    telemetry_jsonl: .generated/ci/fault/raw/instrumented_equipment_health.jsonl
+    production_jsonl: data/raw/production_events.jsonl
+    quality_csv: data/raw/quality_checks.csv
+    limits:
+      max_telemetry_rows: 12
+      max_production_rows: 6
+      max_quality_rows: 6
+
+  simulator:
+    replay_seed: 2026120510
+    micro_batch_size: 4
+    replay_rate_events_per_second: 0
+    duplicate_delivery_fraction: 0.20
+    out_of_order_fraction: 0.12
+    late_arrival_fraction: 0.08
+    late_arrival_offset_seconds: 200
+    invalid_event_fraction: 0.06
+    conflicting_payload_fraction: 0.10
+    interrupt_after_batches: null
+
+  silver:
+    late_arrival_policy: quarantine
+    max_lateness_seconds: 180

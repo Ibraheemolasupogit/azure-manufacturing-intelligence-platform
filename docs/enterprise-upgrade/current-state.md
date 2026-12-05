@@ -1,58 +1,57 @@
 # Enterprise Upgrade — Current State
 
-_Last updated: UPGRADE-M05B final acceptance closure (local, awaiting coordinator approval)._
+_Last updated: UPGRADE-M06C historical evidence isolation (awaiting coordinator approval)._
 
 ## Baseline
 
 | Field | Value |
 | --- | --- |
-| Last accepted implementation milestone | **UPGRADE-M03** (`7a0dfc1`) |
-| Hosted CI evidence (baseline) | GitHub Actions run **47447004648** — SUCCESS |
+| Authorised implementation baseline | **25e83a8** (hosted CI **47472336744** SUCCESS) |
+| Last accepted implementation milestone (coordinator) | **UPGRADE-M03** (`7a0dfc1`) |
 | Historical portfolio | Milestones **1–12** complete (documented in `docs/milestones/`) |
 
 ## Current milestone
 
-**UPGRADE-M05 / M05A / M05B** — Leakage-safe features, operational anomaly baselines, evaluation assurance, and local acceptance closure (Brief M12–M13).
+**UPGRADE-M06 / M06A / M06B / M06C** — Industrial streaming (accepted) + historical evidence isolation for pytest/validation (Brief M05–M06).
 
-**Status:** M05B closure complete locally — **awaiting coordinator approval**. **No commit/push.**
+**Status:** M06C complete locally — **awaiting coordinator approval**. **No commit/push.**
 
-**Prerequisite:** M04/M04A–C accepted at baseline `60759c2`.
+**Prerequisite:** UPGRADE-M05 local closure at baseline `25e83a8`.
 
-**Mode:** Code + tests + docs + CI smoke targets validated locally.
+**Mode:** Code + tests + docs + CI targets for M06 streaming pipeline.
 
-## Completed upgrade artefacts (M00–M05 local)
+## Completed upgrade artefacts (M00–M06 local work)
 
 - M00 / M00B assessments (external)
 - M01–M02 governance, charter, RTM, AGENTS.md
 - **UPGRADE-M03:** industrial domain contracts
-- **UPGRADE-M04 / M04A–C:** fault simulation, CR-2, label semantics, validate-all fixes — `upgrade-m04-evidence.md`
-- **UPGRADE-M05 / M05A / M05B:** `manufacturing_intelligence.features`, `industrial_anomaly`, leakage and assurance tests, TD-1 operational remediation, acceptance evidence — `upgrade-m05-evidence.md`
+- **UPGRADE-M04 / M04A–C:** fault simulation, CR-2 — `upgrade-m04-evidence.md`
+- **UPGRADE-M05 / M05A / M05B:** features, anomaly, assurance — `upgrade-m05-evidence.md`
+- **UPGRADE-M06:** `manufacturing_intelligence.industrial_streaming`, medallion manifests, CI profile — `upgrade-m06-evidence.md`
 
-## M05B acceptance snapshot
+## M06 capability snapshot
 
-| Gate | Local result |
+| Area | Local status |
 | --- | --- |
-| Tracked portfolio drift | Restored (`reports/data_quality_report.md` ingestion ID only; accidental `make ingest`) |
-| `make validate-all` | PASS |
-| CI-equivalent smoke (incl. `generate-fault-ci`, `anomaly-evaluation-ci`) | PASS |
-| `make quality` | 236 tests, 83% coverage |
-| Historical checksums (189 tracked paths) | Unchanged across `validate-all` |
-
-**Model acceptance caveats (not blockers for milestone closure):** weak recall; PR-AUC ≈ positive prevalence (0.75); eight simulated assets; unseen-asset holdout not validated.
-
-## Outstanding work
-
-- Coordinator sign-off on **UPGRADE-M05**
-- **RB-1:** Azure / Foundry before UPGRADE-M26
-- README predictive-maintenance wording (CR-4)
+| Event contract `1.0.0` | Implemented |
+| Simulator (replay/faults) | Implemented |
+| Bronze / silver / gold | Implemented under `.generated/` |
+| Checkpoint + resume | Implemented (M06B: source/replay/contract fingerprints) |
+| M05 telemetry gold product | Implemented |
+| Live Azure / Kafka | Not in scope |
 
 ## Known constraints
 
-- Synthetic data only; fault and anomaly outputs under `.generated/` per CR-2
-- Tracked `data/raw/` unchanged
-- Use `make ingest-ci` in CI/automation; `make ingest` refreshes tracked `reports/` and breaks `validate-genai` until portfolio restore
+- Synthetic data only; CR-2 — tracked `data/raw/` unchanged
+- Use `make ingest-ci` in automation; not `make ingest` on historical paths
 - Python 3.11.x enforced
+- M07 OEE not started
 
 ## Next milestone
 
-**UPGRADE-M06** — Streaming simulator and medallion data products — **NO-GO** until M05 accepted.
+**UPGRADE-M07** — OEE and manufacturing KPI engine — blocked on M06 coordinator acceptance.
+
+## Outstanding work
+
+- Coordinator sign-off on **UPGRADE-M06** stack (including M06C isolation fix)
+- **RB-1:** Azure / Foundry before UPGRADE-M26

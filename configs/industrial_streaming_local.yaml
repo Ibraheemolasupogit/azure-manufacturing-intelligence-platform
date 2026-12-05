@@ -1,0 +1,29 @@
+industrial_streaming:
+  profile_version: "2026.12-upgrade-m06-local"
+  random_seed: 2026120507
+  output_directory: .generated/streaming
+  overwrite: true
+
+  sources:
+    telemetry_jsonl: .generated/fault/raw/instrumented_equipment_health.jsonl
+    production_jsonl: data/raw/production_events.jsonl
+    quality_csv: data/raw/quality_checks.csv
+    limits:
+      max_telemetry_rows: 48
+      max_production_rows: 12
+      max_quality_rows: 12
+
+  simulator:
+    replay_seed: 2026120507
+    micro_batch_size: 10
+    replay_rate_events_per_second: 0
+    duplicate_delivery_fraction: 0.10
+    out_of_order_fraction: 0.06
+    late_arrival_fraction: 0.04
+    late_arrival_offset_seconds: 180
+    invalid_event_fraction: 0.02
+    interrupt_after_batches: null
+
+  silver:
+    late_arrival_policy: quarantine
+    max_lateness_seconds: 300

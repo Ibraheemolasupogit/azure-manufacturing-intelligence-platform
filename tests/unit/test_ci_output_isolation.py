@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -14,6 +16,10 @@ from manufacturing_intelligence.ingestion.config import load_ingestion_config
 from manufacturing_intelligence.ingestion.pipeline import run_ingestion
 
 _PORTFOLIO_PREFIXES = ("reports/", "data/raw/", "data/interim/", "outputs/")
+
+CATALOGUE_DATA_QUALITY_REPORT_SHA256 = (
+    "f1b42ca4abfc62af7de59d9e296b50a1266e163689d5616fc0c3b067a6085c9e"
+)
 
 
 def _git_tracked_portfolio_paths() -> list[Path]:
@@ -122,6 +128,39 @@ def test_m04_ci_smoke_sequence_preserves_validate_genai() -> None:
         assert _path_hashes(_git_tracked_portfolio_paths()) == tracked_before
     finally:
         shutil.rmtree(root / ".generated" / "ci", ignore_errors=True)
+
+
+def test_ingestion_cli_outside_repo_preserves_tracked_data_quality_report(
+    tmp_path: Path,
+) -> None:
+    """Regression: isolated CLI config must not rewrite tracked portfolio report."""
+    from tests.unit.test_ingestion_pipeline import write_isolated_cli_ingestion_config
+
+    root = project_root()
+    portfolio_report = root / "reports" / "data_quality_report.md"
+    digest_before = sha256_file(portfolio_report)
+    assert digest_before == CATALOGUE_DATA_QUALITY_REPORT_SHA256
+    config_path = write_isolated_cli_ingestion_config(tmp_path)
+    env = os.environ.copy()
+    src_path = str(root / "src")
+    env["PYTHONPATH"] = os.pathsep.join([p for p in (src_path, env.get("PYTHONPATH", "")) if p])
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "manufacturing_intelligence.ingestion",
+            "--config",
+            str(config_path),
+            "--overwrite",
+        ],
+        cwd=tmp_path,
+        env=env,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert completed.returncode == 0, completed.stderr
+    assert sha256_file(portfolio_report) == digest_before
 
 
 def test_ingestion_ci_run_preserves_tracked_data_quality_report() -> None:
