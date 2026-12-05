@@ -21,13 +21,20 @@ ISA-95-inspired levels used in code:
 
 Supply-chain datasets remain governed by `data_generation.schemas` and ingestion validators; domain bindings are listed in `domain.registry` without additional row parsers in M03.
 
-## Logical entities (M04 targets)
+## Logical entities (M04)
 
-Defined in `domain.logical_contracts` only — **no tracked raw files yet**:
+| Entity | Module | Generated dataset (`.generated/fault/raw/`) |
+| --- | --- | --- |
+| `FaultObservation` | `domain.logical_contracts` | `fault_observations.jsonl` |
+| `FailureEvent` | `domain.logical_contracts` | `failure_events.jsonl` |
+| `MaintenanceEvent` | `domain.logical_contracts` | `maintenance_events.jsonl` |
+| `ReliabilityObservation` | `domain.logical_contracts_reliability` | `reliability_observations.jsonl` |
+| Ground-truth labels | `docs/domain/label-semantics-and-leakage.md` | `ground_truth_labels.jsonl` |
+| `TelemetryReading` (observable) | `domain.entities` | `instrumented_equipment_health.jsonl` |
 
-- `OperatingState`, `FaultObservation`, `FailureEvent`, `MaintenanceEvent`
+`OperatingState` remains a logical type without a dedicated M04 dataset. Tracked `data/raw/` files are unchanged per CR-2.
 
-Fault injection and reliability tables are explicitly deferred to **UPGRADE-M04**.
+See [synthetic-fault-simulation.md](synthetic-fault-simulation.md).
 
 ## Units and time
 

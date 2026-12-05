@@ -2,7 +2,7 @@ UV ?= uv
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
 
 install: sync
 
@@ -37,6 +37,15 @@ generate-data-ci:
 
 validate-generation:
 	$(PYTHON) scripts/generate_synthetic_data.py --validate-existing --output-dir data/raw
+
+generate-fault-ci:
+	$(PYTHON) scripts/generate_fault_scenarios.py --config configs/synthetic_fault_ci.yaml --output-dir .generated/ci/fault/raw --overwrite
+
+generate-fault-local:
+	$(PYTHON) scripts/generate_fault_scenarios.py --config configs/synthetic_fault_local.yaml --output-dir .generated/fault/raw --overwrite
+
+validate-fault-generation:
+	$(PYTHON) scripts/generate_fault_scenarios.py --validate-existing --output-dir .generated/fault/raw
 
 ingest:
 	$(PYTHON) -m manufacturing_intelligence.ingestion --config configs/ingestion.yaml --overwrite
@@ -137,6 +146,9 @@ release-ci:
 validate-release:
 	$(PYTHON) -m manufacturing_intelligence.release --config configs/release.yaml --validate-existing-run
 
+# Requires tracked portfolio evidence unchanged since the last `make genai` run.
+# Use `make ingest-ci` (not `make ingest`) during automation; restore `reports/` and
+# `data/interim/_metadata` if local ingest was run before validation.
 validate-all: validate-generation validate-ingestion validate-forecast validate-inventory validate-quality-analytics validate-maintenance validate-monitoring validate-genai validate-dashboard validate-architecture validate-release
 
 quality: verify-environment structure-check lint type-check test

@@ -11,7 +11,7 @@ Brief **M02** industrial entities are implemented in `src/manufacturing_intellig
 | Timestamps | UTC ISO-8601; event time distinct from ingestion time |
 | Line identifier crosswalk | `production_line_id` vs `line_id` documented in contract JSON |
 | Units | Portfolio sensors: `mm_s`, `celsius`; factory reference types documented only |
-| Logical fault/failure/maintenance entities | Contract types only until UPGRADE-M04 |
+| Logical fault/failure/maintenance entities | Generated under `.generated/fault/` (UPGRADE-M04); tracked `data/raw/` unchanged (CR-2) |
 | Missing values | Empty string or null only where `nullable_fields` allows in schema registry |
 
 Milestones 2 through 9 implement deterministic synthetic raw source files, governed local ingestion into accepted and quarantined interim zones, governed demand-forecast outputs, governed inventory-intelligence outputs, governed quality-analytics outputs, governed maintenance outputs, governed monitoring outputs, and deterministic GenAI assistant evidence. These are local synthetic-data contracts only; they do not describe external customer feeds.

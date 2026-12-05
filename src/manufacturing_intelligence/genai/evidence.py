@@ -56,8 +56,19 @@ def validate_catalogue_references(items: list[dict[str, Any]]) -> None:
         path = resolve_project_path(str(item["relative_path"]))
         if not path.is_file():
             raise DataContractError(f"GENAI_CATALOGUE_REFERENCE_MISSING: {item['relative_path']}")
-        if sha256_file(path) != item["sha256"]:
-            raise DataContractError(f"GENAI_CATALOGUE_HASH_MISMATCH: {item['evidence_id']}")
+        actual_hash = sha256_file(path)
+        expected_hash = str(item["sha256"])
+        if actual_hash != expected_hash:
+            raise DataContractError(
+                "GENAI_CATALOGUE_HASH_MISMATCH: "
+                f"{item['evidence_id']} path={item['relative_path']} "
+                f"expected={expected_hash} actual={actual_hash}. "
+                "The frozen GenAI evidence catalogue no longer matches tracked portfolio "
+                "files. Local `make ingest` rewrites `reports/data_quality_report.md` and "
+                "`data/interim/_metadata/`; use `make ingest-ci` in automation and restore "
+                "tracked portfolio paths (for example `git checkout -- reports/ "
+                "data/interim/_metadata`) before `make validate-all`."
+            )
         if (
             path.suffix == ".csv"
             and item.get("row_count") is not None

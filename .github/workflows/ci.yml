@@ -44,6 +44,12 @@ jobs:
       - name: Test
         run: .venv/bin/python -m pytest
 
+      - name: Run CI fault scenario generation
+        run: make generate-fault-ci
+
+      - name: Validate CI fault scenario generation
+        run: .venv/bin/python scripts/generate_fault_scenarios.py --validate-existing --output-dir .generated/ci/fault/raw
+
       - name: Run CI ingestion
         run: make ingest-ci
 

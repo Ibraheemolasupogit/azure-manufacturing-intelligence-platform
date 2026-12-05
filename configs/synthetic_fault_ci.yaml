@@ -1,0 +1,53 @@
+fault_simulation:
+  profile_version: "2026.12-upgrade-m04-ci"
+  contract_version: "1.0.0"
+  schema_version: "1.0.0"
+  random_seed: 2026120401
+  generation_timestamp: "2026-12-04T00:00:00Z"
+  start_date: "2026-01-01"
+  end_date: "2026-01-03"
+  timezone: UTC
+  generation_mode: fault_ci_smoke
+  overwrite_existing: false
+
+entities:
+  plants: 1
+  lines_per_plant: 1
+  machines_per_line: 2
+  products: 2
+  materials: 2
+  warehouses: 1
+  suppliers: 2
+  customer_segments:
+    - automotive_oem
+  regions:
+    - north
+
+volumes:
+  readings_per_machine_day: 3
+
+scenarios:
+  trajectory_weights:
+    normal_censored: 0.30
+    gradual_degradation: 0.20
+    abrupt_failure: 0.15
+    overheating: 0.10
+    abnormal_vibration: 0.10
+    sensor_drift: 0.05
+    intermittent_fault: 0.05
+    preventive_maintenance: 0.05
+  intermittent_spike_probability: 0.18
+  gradual_failure_day_fraction_min: 0.45
+  gradual_failure_day_fraction_max: 0.95
+
+thresholds:
+  vibration:
+    baseline: 4.2
+    warning: 6.5
+    critical: 8.0
+    unit: mm_s
+  temperature:
+    baseline: 64.0
+    warning: 78.0
+    critical: 90.0
+    unit: celsius
