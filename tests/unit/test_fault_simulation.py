@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -263,8 +262,6 @@ def _sha256_file(path: Path) -> str:
 
 
 def _clean_env() -> dict[str, str]:
-    env = os.environ.copy()
-    for key in tuple(env):
-        if key.startswith("COV_CORE") or key.startswith("COVERAGE"):
-            env.pop(key, None)
-    return env
+    from tests.subprocess_env import env_without_pytest_cov
+
+    return env_without_pytest_cov()

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -19,6 +18,7 @@ from manufacturing_intelligence.genai.guardrails import evaluate_guardrails
 from manufacturing_intelligence.genai.pipeline import run_genai
 from manufacturing_intelligence.genai.prompts import SYNTHETIC_DISCLAIMER, render_prompt
 from manufacturing_intelligence.genai.retrieval import retrieve_evidence
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_evidence_catalogue_loads_required_domains() -> None:
@@ -210,10 +210,7 @@ def test_relevant_config_changes_alter_run_id(tmp_path: Path) -> None:
 
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output_dir = tmp_path / "genai"
-    env = os.environ.copy()
-    for key in list(env):
-        if key.startswith("COV_CORE") or key.startswith("COVERAGE"):
-            env.pop(key)
+    env = env_without_pytest_cov()
     result = subprocess.run(
         [
             sys.executable,

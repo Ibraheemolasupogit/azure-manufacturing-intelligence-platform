@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +26,7 @@ from manufacturing_intelligence.quality.control_charts import (
 from manufacturing_intelligence.quality.existing_run import validate_existing_run
 from manufacturing_intelligence.quality.pipeline import run_quality
 from manufacturing_intelligence.quality.specification import evaluate_specification
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_quality_uses_governed_inputs_and_preserves_upstream_files(tmp_path: Path) -> None:
@@ -161,14 +161,7 @@ def test_quality_overwrite_protection_and_cli(tmp_path: Path) -> None:
         run_quality(config)
 
     output = tmp_path / "cli-quality"
-    env = os.environ.copy()
-    for key in (
-        "COVERAGE_PROCESS_START",
-        "COV_CORE_SOURCE",
-        "COV_CORE_CONFIG",
-        "COV_CORE_DATAFILE",
-    ):
-        env.pop(key, None)
+    env = env_without_pytest_cov()
     completed = subprocess.run(
         [
             sys.executable,

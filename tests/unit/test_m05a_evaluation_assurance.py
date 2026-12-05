@@ -22,6 +22,7 @@ from manufacturing_intelligence.industrial_anomaly.label_maturity import (
     legacy_survival_label_eligible,
 )
 from manufacturing_intelligence.industrial_anomaly.pipeline import run_anomaly_evaluation
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def _label_rows() -> pd.DataFrame:
@@ -198,6 +199,7 @@ def test_validate_all_does_not_mutate_tracked_data_quality_report() -> None:
         check=False,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        env=env_without_pytest_cov(),
     )
     digest_after = sha256_file(portfolio_report)
     assert digest_before == digest_after, (

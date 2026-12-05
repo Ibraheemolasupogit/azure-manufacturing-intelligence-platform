@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -40,6 +39,7 @@ from manufacturing_intelligence.ingestion.existing_run import (
 )
 from manufacturing_intelligence.ingestion.pipeline import run_ingestion
 from scripts.prepare_forecasting_data import _verify_summary
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_forecast_uses_governed_input_and_preserves_it(tmp_path: Path) -> None:
@@ -226,14 +226,7 @@ def test_invalid_config_is_rejected(tmp_path: Path) -> None:
 
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output = tmp_path / "forecasting"
-    env = os.environ.copy()
-    for key in (
-        "COVERAGE_PROCESS_START",
-        "COV_CORE_SOURCE",
-        "COV_CORE_CONFIG",
-        "COV_CORE_DATAFILE",
-    ):
-        env.pop(key, None)
+    env = env_without_pytest_cov()
     completed = subprocess.run(
         [
             sys.executable,

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -23,6 +22,7 @@ from manufacturing_intelligence.monitoring.existing_run import validate_existing
 from manufacturing_intelligence.monitoring.integrity import evidence_integrity_checks
 from manufacturing_intelligence.monitoring.pipeline import run_monitoring
 from manufacturing_intelligence.monitoring.scoring import health_label
+from tests.subprocess_env import env_without_pytest_cov
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -166,10 +166,7 @@ def test_invalid_configuration_is_rejected(tmp_path: Path) -> None:
 
 
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
-    env = os.environ.copy()
-    for key in list(env):
-        if key.startswith("COV_CORE") or key == "COVERAGE_PROCESS_START":
-            env.pop(key, None)
+    env = env_without_pytest_cov()
     output_dir = tmp_path / "outside"
     completed = subprocess.run(
         [

@@ -18,6 +18,7 @@ from manufacturing_intelligence.common.hashing import sha256_file
 from manufacturing_intelligence.common.paths import project_root
 from manufacturing_intelligence.ingestion.existing_run import validate_existing_run
 from manufacturing_intelligence.ingestion.pipeline import IngestionResult, run_ingestion
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_valid_tracked_data_yields_zero_quarantine_and_preserves_raw(tmp_path: Path) -> None:
@@ -237,16 +238,14 @@ def test_overwrite_protection_and_unrelated_file_preservation(tmp_path: Path) ->
 
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     config_path = write_isolated_cli_ingestion_config(tmp_path)
-    env = os.environ.copy()
-    for key in (
-        "COVERAGE_PROCESS_START",
-        "COV_CORE_SOURCE",
-        "COV_CORE_CONFIG",
-        "COV_CORE_DATAFILE",
-    ):
-        env.pop(key, None)
     src_path = str(project_root() / "src")
-    env["PYTHONPATH"] = os.pathsep.join([p for p in (src_path, env.get("PYTHONPATH", "")) if p])
+    env = env_without_pytest_cov(
+        extra={
+            "PYTHONPATH": os.pathsep.join(
+                [p for p in (src_path, os.environ.get("PYTHONPATH", "")) if p]
+            )
+        }
+    )
     completed = subprocess.run(
         [
             sys.executable,

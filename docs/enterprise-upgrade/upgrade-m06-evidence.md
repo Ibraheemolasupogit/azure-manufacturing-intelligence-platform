@@ -2,7 +2,7 @@
 
 **Authorised baseline:** `25e83a8` (coordinator brief). **Mode:** local implementation — **no commit/push.**
 
-_Last updated: UPGRADE-M06C historical evidence isolation (awaiting coordinator approval)._
+_Last updated: UPGRADE-M06D coverage aggregation remediation (awaiting coordinator approval)._
 
 ## 1. Implementation summary
 
@@ -117,6 +117,16 @@ Portfolio aggregate (189 tracked paths under `reports/`, `data/`, `outputs/`): `
 
 **Still intentional (not defects):** `make ingest` / `test_local_ingest_invalidates_validate_genai_until_portfolio_restored` demonstrate local portfolio refresh with `git checkout` restore in `finally`.
 
+### UPGRADE-M06D — coverage aggregation remediation (pytest-cov subprocess isolation)
+
+| Item | Detail |
+| --- | --- |
+| **Hosted failure** | CI run **47480626327** on baseline `ef2bba9` — all **262** tests passed; pytest exited during coverage finalisation with `coverage.exceptions.DataError: Can't combine statement coverage data with branch data`. |
+| **Root cause** | `pyproject.toml` enables `branch = true` and pytest `addopts` use `--cov`. pytest-cov injects `COVERAGE_PROCESS_START` and `COV_CORE_*` into the parent process. Tests that spawned nested Python or `make` subprocesses with `env=os.environ.copy()` without stripping those variables caused child interpreters to write parallel `.coverage.*` databases using statement-only subprocess tracing, incompatible with the parent branch-coverage database. |
+| **Offending paths** | `test_ci_output_isolation.py::test_ingestion_cli_outside_repo_preserves_tracked_data_quality_report` (regression from M06C); `test_m06a_streaming_recovery_assurance.py::test_historical_checksum_stable_across_ci_smoke_sequence` (`make` / Python smoke chain); `test_m05a_evaluation_assurance.py::test_validate_all_does_not_mutate_tracked_data_quality_report`; and other CLI-outside-repo tests with incomplete env stripping. |
+| **Permanent fix** | Shared `tests/subprocess_env.env_without_pytest_cov()` strips all `COVERAGE*` / `COV_CORE*` keys; all nested CLI and CI-smoke subprocess invocations pass this environment. Branch coverage policy unchanged; no threshold or gate weakening. |
+| **Regression** | `tests/unit/test_coverage_subprocess_isolation.py` — asserts injection stripping and that an isolated ingestion CLI subprocess does not create new `.coverage.*` files under `--cov`. |
+
 ### Performance (in-process Python, M06A corrected)
 
 | Metric | CI profile |
@@ -133,7 +143,7 @@ Script: `scripts/measure_m06_streaming_performance.py`.
 
 | Gate | Result |
 | --- | --- |
-| `make quality` (lint/type-check; pytest **262** passed, 0 skipped) | PASS (pytest coverage combine may warn under IDE parallel coverage; tests green) |
+| `make quality` (lint/type-check; pytest **265** passed, 0 skipped; branch coverage aggregates cleanly) | PASS (M06D) |
 | `make verify-environment` | PASS |
 | `uv lock --check` | PASS |
 | `git diff --check` | PASS |
@@ -164,6 +174,6 @@ Script: `scripts/measure_m06_streaming_performance.py`.
 - Silver/gold regenerated from full bronze on each pipeline completion (not incremental).
 - Resume requires unchanged governed sources and material replay configuration (M06B fingerprints).
 
-## 7. Local verdict (M06C)
+## 7. Local verdict (M06D)
 
-**Local GO** for UPGRADE-M06/M06A/M06B/M06C coordinator acceptance — streaming assurance complete; historical evidence stable across full pytest, `validate-all`, and CI smoke (M04–M06) with PRE=POST portfolio checksum.
+**Local GO** for UPGRADE-M06/M06A/M06B/M06C/M06D coordinator acceptance — streaming assurance complete; pytest coverage aggregation succeeds on hosted-equivalent `.venv/bin/python -m pytest`; historical evidence stable across full pytest, `validate-all`, and CI smoke (M04–M06) with PRE=POST portfolio checksum.

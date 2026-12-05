@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +18,7 @@ from manufacturing_intelligence.common.paths import project_root
 from manufacturing_intelligence.release.config import load_release_config
 from manufacturing_intelligence.release.existing_run import validate_existing_run
 from manufacturing_intelligence.release.pipeline import run_release
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_release_config_loads() -> None:
@@ -144,10 +144,7 @@ def test_release_overwrite_protection_preserves_unrelated_file(tmp_path: Path) -
 
 def test_release_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output_dir = tmp_path / "release"
-    env = os.environ.copy()
-    env.pop("COV_CORE_SOURCE", None)
-    env.pop("COV_CORE_CONFIG", None)
-    env.pop("COV_CORE_DATAFILE", None)
+    env = env_without_pytest_cov()
     result = subprocess.run(
         [
             sys.executable,

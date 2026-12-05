@@ -14,6 +14,7 @@ from manufacturing_intelligence.common.paths import project_root
 from manufacturing_intelligence.genai.existing_run import validate_existing_run
 from manufacturing_intelligence.ingestion.config import load_ingestion_config
 from manufacturing_intelligence.ingestion.pipeline import run_ingestion
+from tests.subprocess_env import env_without_pytest_cov
 
 _PORTFOLIO_PREFIXES = ("reports/", "data/raw/", "data/interim/", "outputs/")
 
@@ -123,7 +124,7 @@ def test_m04_ci_smoke_sequence_preserves_validate_genai() -> None:
             ["make", "ingest-ci"],
         ]
         for command in steps:
-            subprocess.run(command, cwd=root, check=True)
+            subprocess.run(command, cwd=root, check=True, env=env_without_pytest_cov())
         validate_existing_run(Path("configs/genai.yaml"))
         assert _path_hashes(_git_tracked_portfolio_paths()) == tracked_before
     finally:
@@ -141,9 +142,14 @@ def test_ingestion_cli_outside_repo_preserves_tracked_data_quality_report(
     digest_before = sha256_file(portfolio_report)
     assert digest_before == CATALOGUE_DATA_QUALITY_REPORT_SHA256
     config_path = write_isolated_cli_ingestion_config(tmp_path)
-    env = os.environ.copy()
     src_path = str(root / "src")
-    env["PYTHONPATH"] = os.pathsep.join([p for p in (src_path, env.get("PYTHONPATH", "")) if p])
+    env = env_without_pytest_cov(
+        extra={
+            "PYTHONPATH": os.pathsep.join(
+                [p for p in (src_path, os.environ.get("PYTHONPATH", "")) if p]
+            )
+        }
+    )
     completed = subprocess.run(
         [
             sys.executable,

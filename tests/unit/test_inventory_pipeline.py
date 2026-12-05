@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +21,7 @@ from manufacturing_intelligence.inventory.config import load_inventory_config
 from manufacturing_intelligence.inventory.existing_run import validate_existing_run
 from manufacturing_intelligence.inventory.pipeline import run_inventory
 from manufacturing_intelligence.inventory.policy import reorder_quantity, service_factor
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_inventory_uses_governed_inputs_and_preserves_upstream_files(tmp_path: Path) -> None:
@@ -153,14 +153,7 @@ def test_inventory_overwrite_protection(tmp_path: Path) -> None:
 
 def test_inventory_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output = tmp_path / "inventory"
-    env = os.environ.copy()
-    for key in (
-        "COVERAGE_PROCESS_START",
-        "COV_CORE_SOURCE",
-        "COV_CORE_CONFIG",
-        "COV_CORE_DATAFILE",
-    ):
-        env.pop(key, None)
+    env = env_without_pytest_cov()
     completed = subprocess.run(
         [
             sys.executable,

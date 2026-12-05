@@ -1,6 +1,6 @@
 # Enterprise Upgrade — Current State
 
-_Last updated: UPGRADE-M06C historical evidence isolation (awaiting coordinator approval)._
+_Last updated: UPGRADE-M06D coverage aggregation remediation (awaiting coordinator approval)._
 
 ## Baseline
 
@@ -12,9 +12,9 @@ _Last updated: UPGRADE-M06C historical evidence isolation (awaiting coordinator 
 
 ## Current milestone
 
-**UPGRADE-M06 / M06A / M06B / M06C** — Industrial streaming (accepted) + historical evidence isolation for pytest/validation (Brief M05–M06).
+**UPGRADE-M06 / M06A / M06B / M06C / M06D** — Industrial streaming (accepted) + historical evidence isolation + pytest-cov subprocess isolation (Brief M05–M06).
 
-**Status:** M06C complete locally — **awaiting coordinator approval**. **No commit/push.**
+**Status:** M06D complete locally — **awaiting coordinator approval**. **No commit/push.**
 
 **Prerequisite:** UPGRADE-M05 local closure at baseline `25e83a8`.
 
@@ -53,5 +53,5 @@ _Last updated: UPGRADE-M06C historical evidence isolation (awaiting coordinator 
 
 ## Outstanding work
 
-- Coordinator sign-off on **UPGRADE-M06** stack (including M06C isolation fix)
+- Coordinator sign-off on **UPGRADE-M06** stack (including M06C isolation and M06D coverage aggregation fix)
 - **RB-1:** Azure / Foundry before UPGRADE-M26

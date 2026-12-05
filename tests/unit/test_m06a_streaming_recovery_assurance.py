@@ -40,6 +40,7 @@ from manufacturing_intelligence.industrial_streaming.simulator import (
     micro_batches,
 )
 from manufacturing_intelligence.industrial_streaming.sources import load_governed_events
+from tests.subprocess_env import env_without_pytest_cov
 from tests.unit.m06_streaming_fixtures import (
     build_miniature_sources,
     write_test_streaming_config,
@@ -69,6 +70,7 @@ def _ensure_fault_ci_telemetry_source(root: Path) -> Path:
         ],
         cwd=root,
         check=True,
+        env=env_without_pytest_cov(),
     )
     assert fault.is_file()
     return fault
@@ -315,7 +317,7 @@ def test_historical_checksum_stable_across_ci_smoke_sequence() -> None:
         ["make", "validate-all"],
     ]
     for command in steps:
-        subprocess.run(command, cwd=root, check=True)
+        subprocess.run(command, cwd=root, check=True, env=env_without_pytest_cov())
     after = _portfolio_aggregate_checksum()
     assert before == after
 

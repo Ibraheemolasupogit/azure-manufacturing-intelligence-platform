@@ -19,6 +19,7 @@ from manufacturing_intelligence.data_generation.generator import (
     validate_generated_run,
 )
 from manufacturing_intelligence.data_generation.schemas import SCHEMAS
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_local_and_ci_profiles_generate_expected_scales(tmp_path: Path) -> None:
@@ -90,10 +91,7 @@ def test_overwrite_disabled_fails_and_cli_exits_nonzero(tmp_path: Path) -> None:
     with pytest.raises(DataContractError, match="overwrite existing files"):
         generate_synthetic_data(output_dir=output_dir)
 
-    env = os.environ.copy()
-    for key in tuple(env):
-        if key.startswith("COV_CORE") or key.startswith("COVERAGE"):
-            env.pop(key, None)
+    env = env_without_pytest_cov()
     completed = subprocess.run(
         [
             sys.executable,

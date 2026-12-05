@@ -78,6 +78,7 @@ Individual targets: `make structure-check`, `make lint`, `make format`, `make ty
 | `verify-environment` reports unsupported interpreter | Invoking global `python`/`pytest`/`mypy` | Activate `.venv` or run via `make` |
 | `uv lock consistency: OUT OF DATE` | `pyproject.toml` changed without re-locking | `uv lock --extra dev`, commit `uv.lock` |
 | Missing dev tools | Skipped `--extra dev` | `uv sync --frozen --extra dev` |
+| Pytest passes but exits with coverage `DataError` after tests | Nested test subprocess inherited `COVERAGE_PROCESS_START` / `COV_CORE_*` from pytest-cov | Use `tests.subprocess_env.env_without_pytest_cov()` for CLI/`make` subprocesses in tests (see `test_coverage_subprocess_isolation.py`) |
 
 ## Updating dependencies safely
 

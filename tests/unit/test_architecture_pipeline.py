@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -20,6 +19,7 @@ from manufacturing_intelligence.common.exceptions import (
 )
 from manufacturing_intelligence.common.hashing import sha256_file
 from manufacturing_intelligence.common.paths import project_root
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_architecture_config_loads() -> None:
@@ -222,10 +222,7 @@ def test_forbidden_live_deployment_commands_are_not_active() -> None:
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output_dir = tmp_path / "architecture"
     infra_dir = tmp_path / "infra"
-    env = os.environ.copy()
-    env.pop("COV_CORE_SOURCE", None)
-    env.pop("COV_CORE_CONFIG", None)
-    env.pop("COV_CORE_DATAFILE", None)
+    env = env_without_pytest_cov()
     result = subprocess.run(
         [
             sys.executable,

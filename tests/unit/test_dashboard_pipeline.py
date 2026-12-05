@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +15,7 @@ from manufacturing_intelligence.dashboard.config import load_dashboard_config
 from manufacturing_intelligence.dashboard.data import load_dashboard_evidence
 from manufacturing_intelligence.dashboard.existing_run import validate_existing_run
 from manufacturing_intelligence.dashboard.pipeline import run_dashboard
+from tests.subprocess_env import env_without_pytest_cov
 
 
 def test_required_governed_evidence_is_loaded_and_hashed() -> None:
@@ -208,10 +208,7 @@ def test_invalid_configuration_is_rejected(tmp_path: Path) -> None:
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output_dir = tmp_path / "dashboard"
     dashboard_dir = tmp_path / "portfolio"
-    env = os.environ.copy()
-    for key in list(env):
-        if key.startswith("COV_CORE") or key.startswith("COVERAGE"):
-            env.pop(key)
+    env = env_without_pytest_cov()
     result = subprocess.run(
         [
             sys.executable,

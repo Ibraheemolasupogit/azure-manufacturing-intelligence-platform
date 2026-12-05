@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -19,6 +18,7 @@ from manufacturing_intelligence.maintenance.existing_run import validate_existin
 from manufacturing_intelligence.maintenance.pipeline import run_maintenance
 from manufacturing_intelligence.maintenance.scoring import deterministic_alert_id
 from manufacturing_intelligence.maintenance.thresholds import evaluate_thresholds
+from tests.subprocess_env import env_without_pytest_cov
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -153,10 +153,7 @@ def test_overwrite_protection_preserves_unrelated_files(tmp_path: Path) -> None:
 
 def test_cli_works_outside_repository_root(tmp_path: Path) -> None:
     output_dir = tmp_path / "outside"
-    env = os.environ.copy()
-    for key in list(env):
-        if key.startswith("COV_CORE") or key == "COVERAGE_PROCESS_START":
-            env.pop(key, None)
+    env = env_without_pytest_cov()
     completed = subprocess.run(
         [
             sys.executable,
