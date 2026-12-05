@@ -1,0 +1,54 @@
+fault_simulation:
+  profile_version: "2026.12-upgrade-m05a-class-support"
+  contract_version: "1.0.0"
+  schema_version: "1.0.0"
+  random_seed: 2026120510
+  generation_timestamp: "2026-12-05T12:00:00Z"
+  start_date: "2026-01-01"
+  end_date: "2026-01-14"
+  timezone: UTC
+  generation_mode: fault_scenario_acceptance
+  overwrite_existing: false
+
+entities:
+  plants: 1
+  lines_per_plant: 1
+  machines_per_line: 8
+  products: 2
+  materials: 2
+  warehouses: 1
+  suppliers: 2
+  customer_segments:
+    - automotive_oem
+  regions:
+    - north
+
+volumes:
+  readings_per_machine_day: 3
+
+scenarios:
+  assignment_strategy: round_robin
+  trajectory_weights:
+    normal_censored: 0.125
+    gradual_degradation: 0.125
+    abrupt_failure: 0.125
+    overheating: 0.125
+    abnormal_vibration: 0.125
+    sensor_drift: 0.125
+    intermittent_fault: 0.125
+    preventive_maintenance: 0.125
+  intermittent_spike_probability: 0.14
+  gradual_failure_day_fraction_min: 0.4
+  gradual_failure_day_fraction_max: 0.85
+
+thresholds:
+  vibration:
+    baseline: 4.2
+    warning: 6.5
+    critical: 8.0
+    unit: mm_s
+  temperature:
+    baseline: 64.0
+    warning: 78.0
+    critical: 90.0
+    unit: celsius

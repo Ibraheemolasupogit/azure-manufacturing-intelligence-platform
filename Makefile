@@ -2,7 +2,7 @@ UV ?= uv
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
 
 install: sync
 
@@ -46,6 +46,21 @@ generate-fault-local:
 
 validate-fault-generation:
 	$(PYTHON) scripts/generate_fault_scenarios.py --validate-existing --output-dir .generated/fault/raw
+
+generate-fault-anomaly-eval:
+	$(PYTHON) scripts/generate_fault_scenarios.py --config configs/synthetic_fault_anomaly_eval.yaml --output-dir .generated/fault/anomaly_eval/raw --overwrite
+
+generate-fault-anomaly-eval-m05a:
+	$(PYTHON) scripts/generate_fault_scenarios.py --config configs/synthetic_fault_anomaly_eval_m05a.yaml --output-dir .generated/fault/anomaly_eval_m05a/raw --overwrite
+
+anomaly-evaluation-m05a:
+	$(PYTHON) -m manufacturing_intelligence.industrial_anomaly --config configs/anomaly_evaluation_m05a.yaml --overwrite
+
+anomaly-evaluation-ci:
+	$(PYTHON) -m manufacturing_intelligence.industrial_anomaly --config configs/anomaly_evaluation_ci.yaml --overwrite
+
+validate-anomaly-evaluation-ci:
+	$(PYTHON) -m manufacturing_intelligence.industrial_anomaly --config configs/anomaly_evaluation_ci.yaml --validate-existing-run --output-directory .generated/ci/anomaly
 
 ingest:
 	$(PYTHON) -m manufacturing_intelligence.ingestion --config configs/ingestion.yaml --overwrite

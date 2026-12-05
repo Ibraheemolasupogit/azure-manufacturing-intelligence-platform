@@ -50,6 +50,12 @@ jobs:
       - name: Validate CI fault scenario generation
         run: .venv/bin/python scripts/generate_fault_scenarios.py --validate-existing --output-dir .generated/ci/fault/raw
 
+      - name: Run CI industrial anomaly evaluation
+        run: make anomaly-evaluation-ci
+
+      - name: Validate CI industrial anomaly evaluation
+        run: make validate-anomaly-evaluation-ci
+
       - name: Run CI ingestion
         run: make ingest-ci
 

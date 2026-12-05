@@ -1,0 +1,36 @@
+anomaly_evaluation:
+  profile_version: "2026.12-upgrade-m05-local"
+  random_seed: 2026120506
+  telemetry_path: .generated/fault/anomaly_eval/raw/instrumented_equipment_health.jsonl
+  labels_path: .generated/fault/anomaly_eval/raw/ground_truth_labels.jsonl
+  fault_manifest_path: .generated/fault/anomaly_eval/raw/fault_generation_manifest.json
+  output_directory: .generated/anomaly
+  report_filename: anomaly_evaluation_report.json
+  overwrite: false
+
+  features:
+    asset_grain:
+      - machine_id
+      - sensor_type
+      - measurement_unit
+    lag_steps: [1, 2, 3]
+    rolling_windows: [3, 5, 7]
+    minimum_warmup_observations: 4
+    duplicate_timestamp_policy: keep_last
+
+  partitioning:
+    train_fraction: 0.5
+    calibration_fraction: 0.2
+    unseen_asset_fraction: 0.0
+
+  models:
+    random_seed: 2026120506
+    contamination: 0.06
+    n_estimators: 50
+    initial_robust_z_threshold: 3.5
+    calibration_target_false_positive_rate: 0.05
+    enable_batch_diagnostic: true
+
+  evaluation:
+    observation_window_end: null
+    evaluation_cutoff: null

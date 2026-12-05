@@ -35,6 +35,19 @@ Ground truth lives in `ground_truth_labels.jsonl`. Observable telemetry lives in
 - **Observed failure** on readings after the failure instant: `label_available_time == event_time` (may precede `observation_time` because the outcome was fixed at failure).
 - Asset-level `reliability_observations.jsonl` exposes `right_censored` and `failed_during_window` for survival-style analysis. Exactly one of failure or censoring applies per row.
 
+## Anomaly evaluation maturity (M05A)
+
+`label_available_time` governs **survival, TTF/RUL, and observed-failure fields** — not contemporaneous `is_anomalous` regime labels.
+
+| Concern | Rule |
+| --- | --- |
+| Feature availability at scoring time | Telemetry only; no label columns in `manufacturing_intelligence.features` |
+| Training-time label use (future milestones) | Enforce `label_available_time <= train_cutoff` for survival/outcome fields |
+| Retrospective `is_anomalous` evaluation | **Anomaly label maturity:** regime labels mature at `observation_time`; window-censored `is_anomalous == false` negatives mature when `evaluation_cutoff >= observation_window_end` |
+| Incorrect rule (M05 pre-M05A) | `label_available_time <= observation_time` for `is_anomalous` conflates survival censoring with regime truth and collapses eligible rows |
+
+M04 `label_available_time` on pre-failure failing assets is set to `event_time` because TTF/RUL fields require the failure instant to be known; that does **not** mean the abnormal **regime** was unknowable at the earlier observation in synthetic evaluation.
+
 ## Leakage prevention (M04)
 
 1. Telemetry rows **exclude** future failure times and RUL.

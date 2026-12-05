@@ -20,8 +20,8 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M09** | SPC | §78 | Hist M6 `control_charts.py` | — | — | test_quality_pipeline | **CREDITED** |
 | **M10** | Experimentation / causal | §78 | — | Case studies | UPGRADE-M12 | Documented analysis | GAP |
 | **M11** | Reliability engineering | §78 | — | Survival/failure rates | UPGRADE-M09 | Survival metrics JSON | GAP |
-| **M12** | Feature platform | §79 | Per-domain frames | Shared leakage-safe store | UPGRADE-M05 | Leakage tests | PARTIAL |
-| **M13** | Anomaly detection | §79 | z-score + IF (TD-1) | Operational regimes | UPGRADE-M05 | Anomaly evaluation report | PARTIAL |
+| **M12** | Feature platform | §79 | Per-domain frames; M05 shared features | Feature store productisation | UPGRADE-M05 | Leakage tests; `industrial-feature-platform.md` | **IMPLEMENTED (local)** |
+| **M13** | Anomaly detection | §79 | z-score + IF (TD-1 hist); M05 operational; M05A eval semantics | Portfolio batch diagnostic vs operational | UPGRADE-M05 / M05A | `anomaly_evaluation_report.json` + attrition; TD-1 ADR | **IMPLEMENTED (local)** |
 | **M14** | Predictive maintenance ML | §79 | Heuristic `failure_risk_score` | Supervised validation | UPGRADE-M10 | PR-AUC, calibration | PARTIAL |
 | **M15** | RUL | §79 | — | RUL pilot | UPGRADE-M09 | RUL holdout metrics | GAP |
 | **M16** | Quality prediction ML | §79 | Quality risk scores | Classifiers on defect labels | **UPGRADE-M16** | Classifier metrics | GAP |
