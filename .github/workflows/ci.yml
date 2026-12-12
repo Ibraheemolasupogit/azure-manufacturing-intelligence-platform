@@ -44,6 +44,9 @@ jobs:
       - name: Test
         run: .venv/bin/python -m pytest
 
+      - name: Reset CI generated outputs
+        run: rm -rf .generated/ci
+
       - name: Run CI fault scenario generation
         run: make generate-fault-ci
 
@@ -68,6 +71,18 @@ jobs:
       - name: Validate CI manufacturing KPI engine
         run: make validate-manufacturing-kpi-ci
 
+      - name: Run CI quality analytics
+        run: make quality-analytics-ci
+
+      - name: Validate CI quality analytics
+        run: .venv/bin/python -m manufacturing_intelligence.quality --config configs/quality_ci.yaml --validate-existing-run --output-directory .generated/ci/quality
+
+      - name: Run CI industrial EDA framework
+        run: make industrial-eda-ci
+
+      - name: Validate CI industrial EDA framework
+        run: make validate-industrial-eda-ci
+
       - name: Run CI ingestion
         run: make ingest-ci
 
@@ -85,12 +100,6 @@ jobs:
 
       - name: Validate CI inventory intelligence
         run: .venv/bin/python -m manufacturing_intelligence.inventory --config configs/inventory_ci.yaml --validate-existing-run --output-directory .generated/ci/inventory
-
-      - name: Run CI quality analytics
-        run: make quality-analytics-ci
-
-      - name: Validate CI quality analytics
-        run: .venv/bin/python -m manufacturing_intelligence.quality --config configs/quality_ci.yaml --validate-existing-run --output-directory .generated/ci/quality
 
       - name: Run CI predictive maintenance
         run: make maintenance-ci

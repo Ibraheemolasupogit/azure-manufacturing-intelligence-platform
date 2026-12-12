@@ -1,0 +1,14 @@
+industrial_eda:
+  profile_version: "2026.12-upgrade-m08-local"
+  random_seed: 2026121208
+  confidence_level: 0.95
+  production_events_path: data/interim/accepted/production_events.jsonl
+  quality_checks_path: data/interim/accepted/quality_checks.csv
+  fault_telemetry_path: .generated/fault/raw/instrumented_equipment_health.jsonl
+  fault_labels_path: .generated/fault/raw/ground_truth_labels.jsonl
+  manufacturing_kpi_directory: .generated/manufacturing_kpi
+  quality_analytics_directory: outputs/quality
+  output_directory: .generated/industrial_eda
+  overwrite: true
+  write_markdown_report: true
+  write_plots: true

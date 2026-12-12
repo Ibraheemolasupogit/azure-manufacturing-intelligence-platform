@@ -64,7 +64,7 @@ flowchart TB
 
 | Capability | Status | Primary modules / evidence |
 | --- | --- | --- |
-| Applied statistics / EDA | Partial | Embedded in quality/inventory reports → UPGRADE-M08 module |
+| Applied statistics / EDA | **Implemented (local)** | `industrial_eda` studies + manifest; UPGRADE-M08 |
 | SPC / capability | **Implemented** | `quality/control_charts.py`, `capability.py` (Brief M09 ≈ Hist M6) |
 | OEE / manufacturing KPIs | Missing | `dashboard/` aggregates only → UPGRADE-M07 |
 | Experimentation / causal | Missing | UPGRADE-M12 |
