@@ -15,7 +15,7 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M04** | Governed ingestion | §77 | Hist M3 ingestion pipeline | Medallion naming | — (core credited) | validate-ingestion | **CREDITED** |
 | **M05** | Streaming foundation | §77 | `industrial_streaming` simulator + replay/dedup/late handling | Cloud Event Hubs runtime | UPGRADE-M06 | `test_m06_streaming_medallion.py`; `industrial-streaming-medallion.md` | **IMPLEMENTED (local)** |
 | **M06** | Curated data products | §77 | Hist M3 interim zones + M06 bronze/silver/gold under `.generated/` | Lakehouse product deployment | UPGRADE-M06 | `streaming_medallion_manifest.json`; gold telemetry JSONL | **IMPLEMENTED (local)** |
-| **M07** | OEE KPI engine | §77 | Dashboard aggregates | OEE formulas | UPGRADE-M07 | Unit-tested KPI module | GAP |
+| **M07** | OEE KPI engine | §77 | `manufacturing_kpi` + manifests | Dashboard semantic integration | UPGRADE-M07 | `test_manufacturing_kpi_*.py`; `manufacturing-kpi-engine.md` | **IMPLEMENTED (local)** |
 | **M08** | Industrial EDA | §78 | Embedded reporting | Reproducible EDA module | UPGRADE-M08 | Study templates | PLANNED |
 | **M09** | SPC | §78 | Hist M6 `control_charts.py` | — | — | test_quality_pipeline | **CREDITED** |
 | **M10** | Experimentation / causal | §78 | — | Case studies | UPGRADE-M12 | Documented analysis | GAP |

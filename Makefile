@@ -2,7 +2,7 @@ UV ?= uv
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean
 
 install: sync
 
@@ -73,6 +73,15 @@ industrial-streaming-m06a-assurance:
 
 validate-industrial-streaming-ci:
 	$(PYTHON) -m manufacturing_intelligence.industrial_streaming --config configs/industrial_streaming_ci.yaml --validate-existing-run --output-directory .generated/ci/streaming
+
+manufacturing-kpi-ci:
+	$(PYTHON) -m manufacturing_intelligence.manufacturing_kpi --config configs/manufacturing_kpi_ci.yaml --overwrite
+
+manufacturing-kpi-local:
+	$(PYTHON) -m manufacturing_intelligence.manufacturing_kpi --config configs/manufacturing_kpi_local.yaml --overwrite
+
+validate-manufacturing-kpi-ci:
+	$(PYTHON) -m manufacturing_intelligence.manufacturing_kpi --config configs/manufacturing_kpi_ci.yaml --validate-existing-run --output-directory .generated/ci/manufacturing_kpi
 
 ingest:
 	$(PYTHON) -m manufacturing_intelligence.ingestion --config configs/ingestion.yaml --overwrite

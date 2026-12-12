@@ -1,0 +1,30 @@
+{
+  "contract_id": "production_time_evidence",
+  "contract_version": "1.0.0",
+  "description": "Governed planned production intervals, exclusions, downtime schedules, and event linkage for OEE denominators.",
+  "grain": "machine_production_interval",
+  "required_fields": [
+    "interval_id",
+    "plant_id",
+    "production_line_id",
+    "machine_id",
+    "reporting_window_id",
+    "planned_start_utc",
+    "planned_end_utc",
+    "planned_exclusion_seconds",
+    "ideal_cycle_time_seconds",
+    "ideal_cycle_time_provenance",
+    "downtime_intervals",
+    "linked_event_ids",
+    "evidence_class",
+    "assumptions"
+  ],
+  "field_semantics": {
+    "planned_start_utc": "Inclusive start of planned production interval (ISO-8601 UTC).",
+    "planned_end_utc": "Exclusive end of planned production interval (half-open window).",
+    "planned_exclusion_seconds": "Scheduled non-production time inside [planned_start, planned_end).",
+    "downtime_intervals": "Half-open equipment downtime intervals clipped to the planned window.",
+    "ideal_cycle_time_provenance": "target_cycle_time_from_events | config_default | unavailable",
+    "evidence_class": "synthetic_assumed | observed_schedule"
+  }
+}

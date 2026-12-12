@@ -62,6 +62,12 @@ jobs:
       - name: Validate CI industrial streaming run
         run: make validate-industrial-streaming-ci
 
+      - name: Run CI manufacturing KPI engine
+        run: make manufacturing-kpi-ci
+
+      - name: Validate CI manufacturing KPI engine
+        run: make validate-manufacturing-kpi-ci
+
       - name: Run CI ingestion
         run: make ingest-ci
 

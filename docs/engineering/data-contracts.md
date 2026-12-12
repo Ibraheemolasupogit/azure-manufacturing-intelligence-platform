@@ -36,6 +36,7 @@ Milestones 2 through 9 implement deterministic synthetic raw source files, gover
 ## Synthetic raw data domains
 
 - `production_events.jsonl`: event ID, event timestamp, plant ID, production-line ID, machine ID, product ID, production order ID, shift ID, planned quantity, produced quantity, accepted quantity, rejected quantity, cycle time, target cycle time, downtime duration, event type, and operating status.
+- Supplemental `production_time_evidence.jsonl` (`.generated/` only): governed planned intervals, exclusions, downtime schedules, ideal-cycle provenance, and linked production `event_id` values for OEE denominators — see `data/contracts/production_time_evidence.v1.json` and `docs/engineering/manufacturing-kpi-engine.md`.
 - `inventory_levels.csv`: snapshot timestamp, warehouse ID, plant ID, item ID, product or material type, on-hand quantity, reserved quantity, available quantity, reorder point, safety-stock quantity, lead time, unit cost, and expiry date where applicable.
 - `sales_orders.csv`: order ID, order date, requested delivery date, customer or market segment, product ID, ordered quantity, fulfilled quantity, selling price, distribution region, and order status.
 - `quality_checks.csv`: inspection ID, inspection timestamp, plant ID, line ID, machine ID, batch ID, product ID, quality metric, measured value, lower specification limit, upper specification limit, inspection result, defect category, and severity.
