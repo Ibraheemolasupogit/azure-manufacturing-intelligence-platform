@@ -1,0 +1,17 @@
+industrial_reliability:
+  profile_version: "2026.12-upgrade-m09-ci"
+  confidence_level: 0.95
+  rmst_horizon_hours: 48.0
+  survival_horizons_hours:
+    - 12.0
+    - 24.0
+  rul_landmark_hours: 1.0
+  rul_remaining_horizon_hours: 24.0
+  reliability_observations_path: .generated/ci/fault/raw/reliability_observations.jsonl
+  failure_events_path: .generated/ci/fault/raw/failure_events.jsonl
+  maintenance_events_path: .generated/ci/fault/raw/maintenance_events.jsonl
+  fault_manifest_path: .generated/ci/fault/raw/fault_generation_manifest.json
+  ground_truth_labels_path: .generated/ci/fault/raw/ground_truth_labels.jsonl
+  output_directory: .generated/ci/industrial_reliability
+  overwrite: true
+  write_markdown_report: true

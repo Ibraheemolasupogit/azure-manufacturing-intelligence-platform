@@ -83,6 +83,12 @@ jobs:
       - name: Validate CI industrial EDA framework
         run: make validate-industrial-eda-ci
 
+      - name: Run CI industrial reliability pilot
+        run: make industrial-reliability-ci
+
+      - name: Validate CI industrial reliability pilot
+        run: make validate-industrial-reliability-ci
+
       - name: Run CI ingestion
         run: make ingest-ci
 

@@ -19,11 +19,11 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M08** | Industrial EDA | §78 | `industrial_eda` + four governed studies | — | UPGRADE-M08 | `test_industrial_eda_statistics.py`; `industrial-eda-framework.md` | **IMPLEMENTED (local)** |
 | **M09** | SPC | §78 | Hist M6 `control_charts.py` | — | — | test_quality_pipeline | **CREDITED** |
 | **M10** | Experimentation / causal | §78 | — | Case studies | UPGRADE-M12 | Documented analysis | GAP |
-| **M11** | Reliability engineering | §78 | — | Survival/failure rates | UPGRADE-M09 | Survival metrics JSON | GAP |
+| **M11** | Reliability engineering | §78 | `industrial_reliability` KM/Weibull pilot | Production calibration | **UPGRADE-M09** | `kaplan_meier.json`, cohort manifest | **IMPLEMENTED (local)** |
 | **M12** | Feature platform | §79 | Per-domain frames; M05 shared features | Feature store productisation | UPGRADE-M05 | Leakage tests; `industrial-feature-platform.md` | **IMPLEMENTED (local)** |
 | **M13** | Anomaly detection | §79 | z-score + IF (TD-1 hist); M05 operational; M05A eval semantics | Portfolio batch diagnostic vs operational | UPGRADE-M05 / M05A | `anomaly_evaluation_report.json` + attrition; TD-1 ADR | **IMPLEMENTED (local)** |
 | **M14** | Predictive maintenance ML | §79 | Heuristic `failure_risk_score` | Supervised validation | UPGRADE-M10 | PR-AUC, calibration | PARTIAL |
-| **M15** | RUL | §79 | — | RUL pilot | UPGRADE-M09 | RUL holdout metrics | GAP |
+| **M15** | RUL | §79 | Conditional survival RUL pilot (no oracle) | Holdout validation at scale | **UPGRADE-M09** | `rul_pilot.json` | **IMPLEMENTED (local pilot)** |
 | **M16** | Quality prediction ML | §79 | Quality risk scores | Classifiers on defect labels | **UPGRADE-M16** | Classifier metrics | GAP |
 | **M17** | Computer vision | §79 | — | Inspection model | **UPGRADE-M17** | CV eval on synthetic images | GAP |
 | **M18** | Manufacturing forecasting | §79 | Hist M4 forecasting | Energy/multi-series extension | UPGRADE-M18 | Extended forecast metrics | **CREDITED** + ext |

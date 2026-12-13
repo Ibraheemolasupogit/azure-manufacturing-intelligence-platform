@@ -1,0 +1,17 @@
+industrial_reliability:
+  profile_version: "2026.12-upgrade-m09-local"
+  confidence_level: 0.95
+  rmst_horizon_hours: 72.0
+  survival_horizons_hours:
+    - 24.0
+    - 48.0
+    - 72.0
+  rul_landmark_hours: 2.0
+  rul_remaining_horizon_hours: 48.0
+  reliability_observations_path: .generated/reliability_eval/fault/raw/reliability_observations.jsonl
+  failure_events_path: .generated/reliability_eval/fault/raw/failure_events.jsonl
+  maintenance_events_path: .generated/reliability_eval/fault/raw/maintenance_events.jsonl
+  fault_manifest_path: .generated/reliability_eval/fault/raw/fault_generation_manifest.json
+  output_directory: .generated/industrial_reliability
+  overwrite: true
+  write_markdown_report: true

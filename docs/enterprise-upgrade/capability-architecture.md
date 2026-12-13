@@ -68,7 +68,7 @@ flowchart TB
 | SPC / capability | **Implemented** | `quality/control_charts.py`, `capability.py` (Brief M09 ≈ Hist M6) |
 | OEE / manufacturing KPIs | Missing | `dashboard/` aggregates only → UPGRADE-M07 |
 | Experimentation / causal | Missing | UPGRADE-M12 |
-| Reliability / survival | Missing | UPGRADE-M09 |
+| Reliability / survival | **Implemented (local pilot)** | `industrial_reliability` KM/Weibull/RUL + manifest; UPGRADE-M09 |
 | Forecasting | **Implemented** | `forecasting/` (Brief M18 ≈ Hist M4); energy extension later |
 | OR / inventory scenarios | **Implemented** | `inventory/policy.py` (deterministic, not MILP service) |
 | Simulation / digital twin | Design only | UPGRADE-M14 |

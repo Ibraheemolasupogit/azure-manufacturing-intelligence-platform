@@ -2,7 +2,7 @@ UV ?= uv
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci industrial-eda-ci industrial-eda-local validate-industrial-eda-ci industrial-eda-ci-smoke ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean clean-ci-generated
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a generate-fault-reliability-eval anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci industrial-eda-ci industrial-eda-local validate-industrial-eda-ci industrial-eda-ci-smoke industrial-reliability-ci industrial-reliability-local industrial-reliability-eval-local validate-industrial-reliability-ci ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean clean-ci-generated
 
 install: sync
 
@@ -53,6 +53,9 @@ generate-fault-anomaly-eval:
 generate-fault-anomaly-eval-m05a:
 	$(PYTHON) scripts/generate_fault_scenarios.py --config configs/synthetic_fault_anomaly_eval_m05a.yaml --output-dir .generated/fault/anomaly_eval_m05a/raw --overwrite
 
+generate-fault-reliability-eval:
+	$(PYTHON) scripts/generate_fault_scenarios.py --config configs/synthetic_fault_reliability_eval.yaml --output-dir .generated/reliability_eval/fault/raw --overwrite
+
 anomaly-evaluation-m05a:
 	$(PYTHON) -m manufacturing_intelligence.industrial_anomaly --config configs/anomaly_evaluation_m05a.yaml --overwrite
 
@@ -92,12 +95,23 @@ industrial-eda-local:
 validate-industrial-eda-ci:
 	$(PYTHON) -m manufacturing_intelligence.industrial_eda --config configs/industrial_eda_ci.yaml --validate-existing-run --output-directory .generated/ci/industrial_eda
 
+industrial-reliability-ci:
+	$(PYTHON) -m manufacturing_intelligence.industrial_reliability --config configs/industrial_reliability_ci.yaml --overwrite
+
+industrial-reliability-local:
+	$(PYTHON) -m manufacturing_intelligence.industrial_reliability --config configs/industrial_reliability_local.yaml --overwrite
+
+industrial-reliability-eval-local: generate-fault-reliability-eval industrial-reliability-local
+
+validate-industrial-reliability-ci:
+	$(PYTHON) -m manufacturing_intelligence.industrial_reliability --config configs/industrial_reliability_ci.yaml --validate-existing-run --output-directory .generated/ci/industrial_reliability
+
 clean-ci-generated:
 	rm -rf .generated/ci
 
 industrial-eda-ci-smoke:
-	rm -rf .generated/ci/fault .generated/ci/manufacturing_kpi .generated/ci/quality .generated/ci/industrial_eda .generated/ci/interim
-	$(MAKE) generate-fault-ci manufacturing-kpi-ci quality-analytics-ci industrial-eda-ci validate-industrial-eda-ci ingest-ci
+	rm -rf .generated/ci/fault .generated/ci/manufacturing_kpi .generated/ci/quality .generated/ci/industrial_eda .generated/ci/industrial_reliability .generated/ci/interim
+	$(MAKE) generate-fault-ci manufacturing-kpi-ci quality-analytics-ci industrial-eda-ci validate-industrial-eda-ci industrial-reliability-ci validate-industrial-reliability-ci ingest-ci
 
 ingest:
 	$(PYTHON) -m manufacturing_intelligence.ingestion --config configs/ingestion.yaml --overwrite
