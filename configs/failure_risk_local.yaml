@@ -1,0 +1,38 @@
+failure_risk:
+  profile_version: "2026.12-upgrade-m10-local"
+  write_markdown_report: true
+
+  paths:
+    telemetry_path: .generated/reliability_eval/fault/raw/instrumented_equipment_health.jsonl
+    labels_path: .generated/reliability_eval/fault/raw/ground_truth_labels.jsonl
+    reliability_observations_path: .generated/reliability_eval/fault/raw/reliability_observations.jsonl
+    fault_manifest_path: .generated/reliability_eval/fault/raw/fault_generation_manifest.json
+    output_directory: .generated/failure_risk_eval
+    overwrite: true
+
+  features:
+    asset_grain:
+      - machine_id
+      - sensor_type
+      - measurement_unit
+    lag_steps: [1, 2]
+    rolling_windows: [3, 5]
+    minimum_warmup_observations: 3
+    duplicate_timestamp_policy: keep_last
+
+  partitioning:
+    train_fraction: 0.5
+    calibration_fraction: 0.2
+    unseen_asset_fraction: 0.25
+
+  models:
+    random_seed: 2026121309
+    decision_threshold: 0.5
+    calibration_method: sigmoid
+    enable_random_forest: true
+    random_forest_estimators: 60
+
+  evaluation:
+    prediction_horizon_hours: 48.0
+    observation_window_end: null
+    evaluation_cutoff: null

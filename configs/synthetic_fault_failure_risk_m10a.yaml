@@ -1,0 +1,54 @@
+fault_simulation:
+  profile_version: "2026.12-upgrade-m10a-predictive-eval"
+  contract_version: "1.0.0"
+  schema_version: "1.0.0"
+  random_seed: 2026121610
+  generation_timestamp: "2026-12-16T00:00:00Z"
+  start_date: "2026-01-01"
+  end_date: "2026-01-14"
+  timezone: UTC
+  generation_mode: fault_scenario_acceptance
+  overwrite_existing: false
+
+entities:
+  plants: 1
+  lines_per_plant: 1
+  machines_per_line: 80
+  products: 2
+  materials: 2
+  warehouses: 1
+  suppliers: 2
+  customer_segments:
+    - automotive_oem
+  regions:
+    - north
+
+volumes:
+  readings_per_machine_day: 3
+
+scenarios:
+  assignment_strategy: round_robin
+  trajectory_weights:
+    normal_censored: 0.20
+    gradual_degradation: 0.20
+    abrupt_failure: 0.15
+    overheating: 0.10
+    abnormal_vibration: 0.10
+    sensor_drift: 0.05
+    intermittent_fault: 0.10
+    preventive_maintenance: 0.10
+  intermittent_spike_probability: 0.18
+  gradual_failure_day_fraction_min: 0.35
+  gradual_failure_day_fraction_max: 0.90
+
+thresholds:
+  vibration:
+    baseline: 4.2
+    warning: 6.5
+    critical: 8.0
+    unit: mm_s
+  temperature:
+    baseline: 64.0
+    warning: 78.0
+    critical: 90.0
+    unit: celsius

@@ -82,7 +82,7 @@ flowchart TB
 | --- | --- | --- |
 | Feature engineering | Partial per domain | UPGRADE-M05 unifies leakage tests |
 | Anomaly detection | Partial; **TD-1** IF in-sample | UPGRADE-M05 rolling/held-out regimes |
-| Failure prediction | **Heuristic** (`maintenance/scoring.py`) | UPGRADE-M10 supervised models (Brief M14) |
+| Failure prediction | Heuristic (`maintenance/scoring.py`); **M10** horizon labels + LR/RF pilot | Compare vs baselines on `.generated/` eval (Brief M14) |
 | RUL | Missing | UPGRADE-M09 pilot (Brief M15) |
 | Quality defect ML | Risk scores only | **UPGRADE-M16** (Brief M16) |
 | Computer vision | Missing | **UPGRADE-M17** (Brief M17) |
