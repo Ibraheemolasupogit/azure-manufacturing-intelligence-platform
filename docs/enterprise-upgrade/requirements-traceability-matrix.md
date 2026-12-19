@@ -18,7 +18,7 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M07** | OEE KPI engine | §77 | `manufacturing_kpi` + manifests | Dashboard semantic integration | UPGRADE-M07 | `test_manufacturing_kpi_*.py`; `manufacturing-kpi-engine.md` | **IMPLEMENTED (local)** |
 | **M08** | Industrial EDA | §78 | `industrial_eda` + four governed studies | — | UPGRADE-M08 | `test_industrial_eda_statistics.py`; `industrial-eda-framework.md` | **IMPLEMENTED (local)** |
 | **M09** | SPC | §78 | Hist M6 `control_charts.py` | — | — | test_quality_pipeline | **CREDITED** |
-| **M10** | Experimentation / causal | §78 | — | Case studies | UPGRADE-M12 | Documented analysis | GAP |
+| **M10** | Experimentation / causal | §78 | `industrial_experimentation` RCT + observational demo | Production causal proof | **UPGRADE-M12** | `upgrade-m12-evidence.md`; `td-m12-causal-identification.md` | **IMPLEMENTED (local)** |
 | **M11** | Reliability engineering | §78 | `industrial_reliability` KM/Weibull pilot | Production calibration | **UPGRADE-M09** | `kaplan_meier.json`, cohort manifest | **IMPLEMENTED (local)** |
 | **M12** | Feature platform | §79 | Per-domain frames; M05 shared features | Feature store productisation | UPGRADE-M05 | Leakage tests; `industrial-feature-platform.md` | **IMPLEMENTED (local)** |
 | **M13** | Anomaly detection | §79 | z-score + IF (TD-1 hist); M05 operational; M05A eval semantics | Portfolio batch diagnostic vs operational | UPGRADE-M05 / M05A | `anomaly_evaluation_report.json` + attrition; TD-1 ADR | **IMPLEMENTED (local)** |

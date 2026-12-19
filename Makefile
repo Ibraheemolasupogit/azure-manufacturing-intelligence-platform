@@ -2,7 +2,7 @@ UV ?= uv
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a generate-fault-reliability-eval anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci industrial-eda-ci industrial-eda-local validate-industrial-eda-ci industrial-eda-ci-smoke industrial-reliability-ci industrial-reliability-local industrial-reliability-eval-local validate-industrial-reliability-ci failure-risk-ci failure-risk-local failure-risk-eval-local validate-failure-risk-ci industrial-vertical-slice-ci validate-industrial-vertical-slice-ci prepare-release1-production-events manufacturing-kpi-release1-local anomaly-evaluation-release1-local industrial-vertical-slice-release1-local ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean clean-ci-generated
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a generate-fault-reliability-eval anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci industrial-eda-ci industrial-eda-local validate-industrial-eda-ci industrial-eda-ci-smoke industrial-reliability-ci industrial-reliability-local industrial-reliability-eval-local validate-industrial-reliability-ci industrial-experimentation-ci industrial-experimentation-local industrial-experimentation-eval-local validate-industrial-experimentation-ci failure-risk-ci failure-risk-local failure-risk-eval-local validate-failure-risk-ci industrial-vertical-slice-ci validate-industrial-vertical-slice-ci prepare-release1-production-events manufacturing-kpi-release1-local anomaly-evaluation-release1-local industrial-vertical-slice-release1-local ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean clean-ci-generated
 
 install: sync
 
@@ -108,6 +108,17 @@ industrial-reliability-eval-local: generate-fault-reliability-eval industrial-re
 
 validate-industrial-reliability-ci:
 	$(PYTHON) -m manufacturing_intelligence.industrial_reliability --config configs/industrial_reliability_ci.yaml --validate-existing-run --output-directory .generated/ci/industrial_reliability
+
+industrial-experimentation-ci: generate-fault-ci
+	$(PYTHON) -m manufacturing_intelligence.industrial_experimentation --config configs/industrial_experimentation_ci.yaml --overwrite
+
+industrial-experimentation-local:
+	$(PYTHON) -m manufacturing_intelligence.industrial_experimentation --config configs/industrial_experimentation_local.yaml --overwrite
+
+industrial-experimentation-eval-local: generate-fault-reliability-eval industrial-experimentation-local
+
+validate-industrial-experimentation-ci:
+	$(PYTHON) -m manufacturing_intelligence.industrial_experimentation --config configs/industrial_experimentation_ci.yaml --validate-existing-run --output-directory .generated/ci/industrial_experimentation
 
 failure-risk-ci:
 	$(PYTHON) -m manufacturing_intelligence.industrial_failure_risk --config configs/failure_risk_ci.yaml --overwrite

@@ -1,0 +1,33 @@
+industrial_experimentation:
+  profile_version: "2026.12-upgrade-m12-ci"
+  random_seed: 12012026
+  machine_count: 24
+  machines_per_cluster: 1
+  experiment_horizon_operating_hours: 1200.0
+  adherence_rate_intervention: 0.92
+  confidence_level: 0.95
+  permutation_replicates: 1999
+  baseline_policy:
+    pm_interval_operating_hours: 400.0
+    failure_events_per_1000_operating_hours: 9.0
+    mean_unplanned_downtime_hours_per_failure: 5.5
+    pm_visit_duration_hours: 4.0
+    pm_visit_cost_currency: 1100.0
+    failure_repair_cost_currency: 2800.0
+  intervention_policy:
+    pm_interval_operating_hours: 260.0
+    failure_events_per_1000_operating_hours: 5.5
+    mean_unplanned_downtime_hours_per_failure: 5.0
+    pm_visit_duration_hours: 3.5
+    pm_visit_cost_currency: 950.0
+    failure_repair_cost_currency: 2600.0
+  success_criteria:
+    max_primary_arm_mean_increase_hours: 0.5
+    max_cost_ratio_intervention_over_control: 1.2
+    min_availability_ratio_guardrail: 0.82
+  run_observational_case_study: true
+  observational_machine_count: 30
+  m04_reliability_observations_path: .generated/ci/fault/raw/reliability_observations.jsonl
+  output_directory: .generated/ci/industrial_experimentation
+  overwrite: true
+  write_markdown_report: true

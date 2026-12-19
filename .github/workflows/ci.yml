@@ -89,6 +89,12 @@ jobs:
       - name: Validate CI industrial reliability pilot
         run: make validate-industrial-reliability-ci
 
+      - name: Run CI industrial experimentation (M12)
+        run: make industrial-experimentation-ci
+
+      - name: Validate CI industrial experimentation
+        run: make validate-industrial-experimentation-ci
+
       - name: Run CI industrial failure-risk evaluation
         run: make failure-risk-ci
 
