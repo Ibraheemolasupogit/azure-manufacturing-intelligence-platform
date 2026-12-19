@@ -95,6 +95,12 @@ jobs:
       - name: Validate CI industrial experimentation
         run: make validate-industrial-experimentation-ci
 
+      - name: Run CI industrial MLOps lifecycle (M13)
+        run: make industrial-mlops-ci
+
+      - name: Validate CI industrial MLOps lifecycle
+        run: make validate-industrial-mlops-ci
+
       - name: Run CI industrial failure-risk evaluation
         run: make failure-risk-ci
 

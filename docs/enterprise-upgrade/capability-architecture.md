@@ -88,9 +88,9 @@ flowchart TB
 | Quality defect ML | Risk scores only | **UPGRADE-M16** (Brief M16) |
 | Computer vision | Missing | **UPGRADE-M17** (Brief M17) |
 | Explainability / calibration | Partial | UPGRADE-M19; maintenance disclaimers exist |
-| Training pipelines | In-run sklearn | UPGRADE-M13 registry |
-| Serving / edge | Blueprint only | UPGRADE-M13 APIs |
-| Drift / retrain | Missing | UPGRADE-M13 |
+| Training pipelines | In-run sklearn | **M13** local registry + experiment JSON (**implemented**) |
+| Serving / edge | Blueprint only | **M13** FastAPI local inference (**implemented**; not production edge) |
+| Drift / retrain | Missing | **M13** PSI monitoring + bounded retrain demo (**implemented**) |
 
 Pipeline pattern (preserved): `config → pipeline → manifest/lineage → validate-existing-run → CLI`.
 

@@ -44,9 +44,9 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M33** | Human approval / safety | §81 | genai/guardrails.py partial | HITL maintenance workflow | UPGRADE-M23 | Approval audit log tests | GAP |
 | **M34** | Agent eval / red team | §81 | genai/evaluation.py tiny set | Adversarial harness | UPGRADE-M24 | Red-team report | PARTIAL |
 | **M35** | Foundry integration | §81 | Blueprint only | Live SDK validation | UPGRADE-M26 | SDK smoke (cloud gated) | **BLOCKED** |
-| **M36** | MLOps registry | §82 | JSON metadata only | Model registry | UPGRADE-M13 | Registry promotion tests | GAP |
-| **M37** | Inference APIs | §82 | CLI pipelines | API contracts | UPGRADE-M13 | API tests | GAP |
-| **M38** | Drift / retrain | §82 | Manifest integrity only | Drift demos | UPGRADE-M13 | Drift scenario evidence | GAP |
+| **M36** | MLOps registry | §82 | JSON metadata only | Model registry | UPGRADE-M13 | Registry promotion tests | **IMPLEMENTED (local)** |
+| **M37** | Inference APIs | §82 | CLI pipelines | API contracts | UPGRADE-M13 | API tests | **IMPLEMENTED (local)** |
+| **M38** | Drift / retrain | §82 | Manifest integrity only | Drift demos | UPGRADE-M13 | Drift scenario evidence | **IMPLEMENTED (local)** |
 | **M39** | AgentOps / tracing | §82 | Local monitoring | Trace spans | UPGRADE-M25 | Trace artefacts | GAP |
 | **M40** | Dashboards / control tower | §82 | Hist M10 dashboard CSVs | OEE/control tower | UPGRADE-M27 | Enhanced semantic layer | **CREDITED** + ext |
 | **M41** | ERP/MES/CMMS/MCP adapters | §82 | — | Simulated adapters | UPGRADE-M27 | Adapter contract tests | GAP |

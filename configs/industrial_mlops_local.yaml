@@ -1,0 +1,27 @@
+industrial_mlops:
+  profile_version: "2026.12-upgrade-m13-local"
+  write_markdown_report: true
+  run_m10_candidate_registration: true
+  promotion_policy:
+    policy_version: "2026.12-m13-prespecified"
+    min_evaluation_pr_auc: 0.03
+    min_recall_at_decision_threshold: 0.05
+    min_alert_rate_when_eval_positives: 0.01
+    max_ece: 0.25
+    require_mature_evaluation_rows: true
+    require_integrity_valid: true
+  training:
+    random_seed: 2026121913
+    champion_fixture_version: "fixture-champion-v1"
+    successor_fixture_version: "fixture-champion-v2"
+    challenger_fixture_version: "fixture-challenger-v1"
+    retraining_holdout_fraction: 0.25
+    dataset_version: "mlops-fixture-local-v1"
+  paths:
+    output_directory: .generated/industrial_mlops_local
+    overwrite: true
+    fixture_training_path: tests/fixtures/industrial_mlops/training_rows.jsonl
+    fixture_reference_monitoring_path: tests/fixtures/industrial_mlops/monitoring_reference.jsonl
+    fixture_current_monitoring_path: tests/fixtures/industrial_mlops/monitoring_current.jsonl
+    fixture_feature_names_path: tests/fixtures/industrial_mlops/feature_names.json
+    m10_failure_risk_run_directory: .generated/failure_risk_m10a_eval
