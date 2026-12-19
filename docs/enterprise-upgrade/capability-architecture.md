@@ -66,7 +66,8 @@ flowchart TB
 | --- | --- | --- |
 | Applied statistics / EDA | **Implemented (local)** | `industrial_eda` studies + manifest; UPGRADE-M08 |
 | SPC / capability | **Implemented** | `quality/control_charts.py`, `capability.py` (Brief M09 ≈ Hist M6) |
-| OEE / manufacturing KPIs | Missing | `dashboard/` aggregates only → UPGRADE-M07 |
+| OEE / manufacturing KPIs | **Implemented (local)** | `manufacturing_kpi`; UPGRADE-M07 |
+| Release 1 vertical slice | **Implemented (local)** | `industrial_vertical_slice`; UPGRADE-M11 (`simulated_grounding_v1`, `local_gate_v1`) |
 | Experimentation / causal | Missing | UPGRADE-M12 |
 | Reliability / survival | **Implemented (local pilot)** | `industrial_reliability` KM/Weibull/RUL + manifest; UPGRADE-M09 |
 | Forecasting | **Implemented** | `forecasting/` (Brief M18 ≈ Hist M4); energy extension later |
@@ -136,20 +137,21 @@ Pipeline pattern (preserved): `config → pipeline → manifest/lineage → vali
 
 ---
 
-## End-to-end data and decision flow (Release 1 target)
+## End-to-end data and decision flow (Release 1)
+
+**Implemented locally (UPGRADE-M11):**
 
 ```text
-equipment_health.jsonl (synthetic)
-  → governed ingestion (existing)
-  → OEE/KPI features (UPGRADE-M07)
-  → leakage-safe anomaly scores (UPGRADE-M05)
-  → validated failure-risk model + calibration (UPGRADE-M10)
-  → structured diagnosis artefact (UPGRADE-M21, local template/RAG)
-  → human-reviewed maintenance proposal record (UPGRADE-M23)
-  → dashboard/control tower evidence (UPGRADE-M25 / existing dashboard extended)
+M04 instrumented_equipment_health.jsonl (CI fault profile)
+  → M05 operational_anomaly_scores (batch_diagnostic excluded)
+  → M07 manufacturing_kpi machine context (portfolio; may be partial vs fault assets)
+  → M10 failure_risk predictions artefact (may be empty in CI eval partition)
+  → M11 integrated_evidence_catalogue + structured_fault_diagnosis (simulated_grounding_v1)
+  → M11 maintenance_proposal (pending_human_review)
+  → optional human_review_ledger (local_gate_v1)
 ```
 
-**Current gap:** Steps after ingestion use heuristics and deterministic GenAI templates, not validated ML + grounded agents.
+**Later depth:** M15/M21 grounded agents; M23 enterprise HITL; M25 control tower dashboard integration.
 
 ---
 

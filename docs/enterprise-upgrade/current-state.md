@@ -1,52 +1,62 @@
 # Enterprise Upgrade — Current State
 
-_Last updated: 2026-12-16 — UPGRADE-M10 / M10A failure-risk models and predictive assurance (LOCAL GO; awaiting coordinator review)._
+_Last updated: 2026-12-19 — UPGRADE-M11/M11A final acceptance closure (LOCAL GO; STOP for coordinator approval)._
 
 ## Baseline
 
 | Field | Value |
 | --- | --- |
-| Authorised implementation baseline | **96d31bf** (hosted CI **49073144653** SUCCESS — M09/M09A accepted) |
-| Last accepted implementation milestone (coordinator) | **UPGRADE-M09 / M09A** (`96d31bf`) |
+| Authorised implementation baseline | **5e63090** (hosted CI **50411751093** SUCCESS — M00–M10A accepted per coordinator brief) |
+| Last accepted implementation milestone (coordinator) | **UPGRADE-M10 / M10A** at `5e63090` |
 | Historical portfolio | Milestones **1–12** complete (documented in `docs/milestones/`) |
 
 ## Current milestone
 
-**UPGRADE-M10** — Validated industrial failure-risk models (Brief M14).
-**UPGRADE-M10A** — Final predictive evaluation assurance (complete locally).
+**UPGRADE-M11 / M11A** — Release 1 vertical slice + final integration assurance closure.
 
-**Status:** M10 + M10A complete locally — **awaiting coordinator review**. **No commit/push.**
+**Status:** M11 + M11A closure complete locally — **STOP for coordinator approval**. **No commit/push.**
 
-**Prerequisite:** M00–M09A at `96d31bf`.
+## Completed upgrade artefacts (M00–M11A local work)
 
-## Completed upgrade artefacts (M00–M10A local work)
+- M00–M10A — see respective evidence files
+- **UPGRADE-M11:** `manufacturing_intelligence.industrial_vertical_slice` — `upgrade-m11-evidence.md`, `vertical-slice-evidence.md`, `td-m11-grounding-and-human-review.md`
+- **UPGRADE-M11A:** `upgrade-m11a-evidence.md` — dual demonstration (CI partial + Release 1 local complete); pytest uses lightweight complete-evidence fixture
 
-- M00–M09A — see respective evidence files
-- **UPGRADE-M10 / M10A:** `manufacturing_intelligence.industrial_failure_risk` — `upgrade-m10-evidence.md`, `td-m10-failure-prediction-validity.md`
+## Acceptance closure highlights (this pass)
 
-## M10 capability snapshot
-
-| Area | Local status |
+| Topic | Outcome |
 | --- | --- |
-| Prospective labels | Horizon `H` with indeterminate censoring |
-| Features | M05 causal allowlist; excludes TD-M04 runtime fields |
-| Models | Majority, heuristic, logistic, optional RF |
-| Evaluation | PR-AUC, calibration, lead time, suppression rules |
-| M10A eval cohort | 80 machines, 14-day synthetic window — chronological metrics **available** |
-| CI smoke | `industrial-eda-ci-smoke` includes `failure-risk-ci` |
+| Skipped M11A integration test | Removed M10A artefact dependency; fixture-backed complete-evidence contract |
+| Review ledger on `--overwrite` | Rejected when ledger has decisions; regression tests added |
+| Evidence wording | Profile-aware synthetic provenance in diagnosis; per-record failure-risk citations |
+| Focused tests | 23 passed, **0 skipped** (M11 + M11A) |
+
+## Capability snapshot
+
+| Area | CI (lightweight) | Release 1 local |
+| --- | --- | --- |
+| Evidence catalogue | Partial / missing FR KPI | Populated KPI, anomaly, FR |
+| Diagnosis | Abstain / escalate on gaps | `escalate_for_inspection` with citations |
+| HITL | CLI + pytest simulated reviewer | Assurance append + ledger validation |
+| Make target | `make industrial-vertical-slice-ci` | `make industrial-vertical-slice-release1-local` |
 
 ## Known constraints
 
-- CI profile (2 assets) validates pipeline only; held-out metrics suppressed
-- 12-machine `.generated/reliability_eval/` profile: chronological eval has **zero** positive support (documented in M10A evidence)
+- M10 CI profile: zero matured eval prediction rows (documented; not fabricated)
+- Simulated grounding and local gate only until M15/M21/M23
 - No M04 generator changes; no historical `data/` regeneration
-- Default pipeline reports **chronological** holdout; asset-disjoint metrics require separate assurance artefact
+- Release 1 **make** target depends on M10A eval artefacts under `.generated/` (pytest does not)
 
 ## Next milestone
 
-**UPGRADE-M11** — integrated vertical slice (not authorised).
+**UPGRADE-M12** — experimentation / causal (per roadmap; **not authorised**).
 
 ## Outstanding work
 
-- Coordinator sign-off on **UPGRADE-M10 / M10A**
-- **RB-1:** Azure / Foundry before UPGRADE-M26
+- Coordinator sign-off on **UPGRADE-M11** and **UPGRADE-M11A**
+
+## Safe reset checkpoint
+
+- CI partial demo: `make industrial-vertical-slice-ci`
+- Complete local demo: `make industrial-vertical-slice-release1-local`
+- Evidence: `upgrade-m11-evidence.md`, `upgrade-m11a-evidence.md`, `vertical-slice-evidence.md`

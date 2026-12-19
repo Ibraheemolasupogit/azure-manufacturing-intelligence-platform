@@ -95,6 +95,12 @@ jobs:
       - name: Validate CI industrial failure-risk evaluation
         run: make validate-failure-risk-ci
 
+      - name: Run CI industrial vertical slice (Release 1)
+        run: make industrial-vertical-slice-ci
+
+      - name: Validate CI industrial vertical slice
+        run: make validate-industrial-vertical-slice-ci
+
       - name: Run CI ingestion
         run: make ingest-ci
 

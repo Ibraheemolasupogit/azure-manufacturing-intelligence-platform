@@ -1,0 +1,19 @@
+industrial_vertical_slice:
+  profile_version: "2026.12-upgrade-m11a-release1"
+  output_directory: .generated/release1_demo/industrial_vertical_slice
+  overwrite: true
+  prediction_horizon_hours: 48.0
+  write_markdown_report: true
+  reporting_window:
+    window_id: "release1-m10a-window"
+    start_utc: "2026-01-01T00:00:00Z"
+    end_utc: "2026-01-12T14:00:00Z"
+  anchor_selection:
+    prefer_kpi_coverage: true
+  upstream:
+    paths:
+      anomaly_output_directory: .generated/release1_demo/anomaly
+      manufacturing_kpi_output_directory: .generated/release1_demo/manufacturing_kpi
+      failure_risk_output_directory: .generated/failure_risk_m10a_eval
+      telemetry_path: .generated/failure_risk_m10a/fault/raw/instrumented_equipment_health.jsonl
+      fault_manifest_path: .generated/failure_risk_m10a/fault/raw/fault_generation_manifest.json

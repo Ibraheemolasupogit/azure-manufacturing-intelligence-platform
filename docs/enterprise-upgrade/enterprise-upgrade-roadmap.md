@@ -84,7 +84,7 @@ Reconciles the master brief **M00–M51** (52 milestones, Phases A–G) with **U
 
 *Brief M18 core demand forecasting **credited** to Hist M4 — M18 extends scope.*
 
-**UPGRADE-M11 — Release 1 vertical slice** (Brief §84, M47 precursor)
+**UPGRADE-M11 — Release 1 vertical slice** (Brief §84, M47 precursor) — **implemented locally (awaiting coordinator review)**
 
 | Field | Content |
 | --- | --- |

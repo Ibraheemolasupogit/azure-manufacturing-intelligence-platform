@@ -55,7 +55,7 @@ Maps **master brief milestones M00–M51** to repository evidence, gaps, **UPGRA
 | **M44** | Controlled Azure deploy | §82 | No deploy | Live validation | UPGRADE-M30 | Deploy evidence (gated) | **BLOCKED** |
 | **M45** | Perf / reliability eng | §82 | — | Benchmarks, drills | UPGRADE-M30 | Benchmark report | GAP |
 | **M46** | FinOps / readiness | §82 | Cost runbooks refs | Teardown + tagging | UPGRADE-M30 | FinOps checklist | PARTIAL |
-| **M47** | E2E demonstrations | §83 | Hist M1–12 chain locally | Release 1 vertical slice | UPGRADE-M11, M31 | vertical-slice-evidence | PARTIAL |
+| **M47** | E2E demonstrations | §83 | Hist M1–12 chain locally | Full demo polish | UPGRADE-M11, M11A, M31 | `vertical-slice-evidence.md`; CI `make industrial-vertical-slice-ci`; local `make industrial-vertical-slice-release1-local` | **IMPLEMENTED (local Release 1)** |
 | **M48** | Independent enterprise audit | §83 | M00/M00B | Formal defect register | UPGRADE-M31 | Audit report | PLANNED |
 | **M49** | Business value / trade-offs | §83 | Weak causal narrative | Measured scenarios | UPGRADE-M31 | trade-offs docs | GAP |
 | **M50** | Portfolio evidence index | §83 | Hist M12 release catalogues | Role-specific indexes | UPGRADE-M31 | Evidence index | PARTIAL |

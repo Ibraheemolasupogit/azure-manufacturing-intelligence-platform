@@ -2,7 +2,7 @@ UV ?= uv
 VENV ?= .venv
 PYTHON ?= $(VENV)/bin/python
 
-.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a generate-fault-reliability-eval anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci industrial-eda-ci industrial-eda-local validate-industrial-eda-ci industrial-eda-ci-smoke industrial-reliability-ci industrial-reliability-local industrial-reliability-eval-local validate-industrial-reliability-ci failure-risk-ci failure-risk-local failure-risk-eval-local validate-failure-risk-ci ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean clean-ci-generated
+.PHONY: install sync verify-environment format lint type-check test structure-check generate-data generate-data-ci validate-generation generate-fault-ci generate-fault-local validate-fault-generation generate-fault-anomaly-eval generate-fault-anomaly-eval-m05a generate-fault-reliability-eval anomaly-evaluation-ci validate-anomaly-evaluation-ci anomaly-evaluation-m05a industrial-streaming-ci industrial-streaming-local validate-industrial-streaming-ci manufacturing-kpi-ci manufacturing-kpi-local validate-manufacturing-kpi-ci industrial-eda-ci industrial-eda-local validate-industrial-eda-ci industrial-eda-ci-smoke industrial-reliability-ci industrial-reliability-local industrial-reliability-eval-local validate-industrial-reliability-ci failure-risk-ci failure-risk-local failure-risk-eval-local validate-failure-risk-ci industrial-vertical-slice-ci validate-industrial-vertical-slice-ci prepare-release1-production-events manufacturing-kpi-release1-local anomaly-evaluation-release1-local industrial-vertical-slice-release1-local ingest ingest-ci validate-ingestion prepare-forecast-data forecast forecast-ci validate-forecast inventory inventory-ci validate-inventory quality-analytics quality-analytics-ci validate-quality-analytics maintenance maintenance-ci validate-maintenance monitoring monitoring-ci validate-monitoring genai genai-ci validate-genai dashboard dashboard-ci validate-dashboard architecture architecture-ci validate-architecture release release-ci validate-release validate-all quality clean clean-ci-generated
 
 install: sync
 
@@ -122,6 +122,24 @@ failure-risk-m10a-eval: generate-fault-failure-risk-m10a
 
 validate-failure-risk-ci:
 	$(PYTHON) -m manufacturing_intelligence.industrial_failure_risk --config configs/failure_risk_ci.yaml --validate-existing-run --output-directory .generated/ci/failure_risk
+
+industrial-vertical-slice-ci: generate-fault-ci anomaly-evaluation-ci manufacturing-kpi-ci failure-risk-ci
+	$(PYTHON) -m manufacturing_intelligence.industrial_vertical_slice --config configs/industrial_vertical_slice_ci.yaml --overwrite
+
+validate-industrial-vertical-slice-ci:
+	$(PYTHON) -m manufacturing_intelligence.industrial_vertical_slice --config configs/industrial_vertical_slice_ci.yaml --validate-existing-run --output-directory .generated/ci/industrial_vertical_slice
+
+prepare-release1-production-events:
+	$(PYTHON) scripts/prepare_release1_production_events.py --overwrite
+
+manufacturing-kpi-release1-local:
+	$(PYTHON) -m manufacturing_intelligence.manufacturing_kpi --config configs/manufacturing_kpi_release1_local.yaml --overwrite
+
+anomaly-evaluation-release1-local:
+	$(PYTHON) -m manufacturing_intelligence.industrial_anomaly --config configs/anomaly_evaluation_release1_local.yaml --overwrite
+
+industrial-vertical-slice-release1-local: failure-risk-m10a-eval prepare-release1-production-events manufacturing-kpi-release1-local anomaly-evaluation-release1-local
+	$(PYTHON) -m manufacturing_intelligence.industrial_vertical_slice --config configs/industrial_vertical_slice_release1_local.yaml --run-release1-assurance --overwrite
 
 clean-ci-generated:
 	rm -rf .generated/ci

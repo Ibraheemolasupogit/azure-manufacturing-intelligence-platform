@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "industrial_vertical_slice_evidence.v1",
+  "title": "Industrial vertical slice evidence item",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "source_pipeline",
+    "source_manifest_path",
+    "source_run_id",
+    "source_artefact_path",
+    "record_identifier",
+    "asset_identity",
+    "event_time",
+    "metric_name",
+    "metric_value",
+    "evidence_checksum",
+    "capability_provenance",
+    "validity_status",
+    "statement_class"
+  ],
+  "properties": {
+    "evidence_id": { "type": "string" },
+    "source_pipeline": { "type": "string" },
+    "source_manifest_path": { "type": "string" },
+    "source_run_id": { "type": "string" },
+    "source_artefact_path": { "type": "string" },
+    "record_identifier": { "type": "string" },
+    "asset_identity": {
+      "type": "object",
+      "properties": {
+        "machine_id": { "type": "string" },
+        "plant_id": { "type": "string" },
+        "line_id": { "type": "string" }
+      }
+    },
+    "event_time": { "type": "string" },
+    "metric_name": { "type": "string" },
+    "metric_value": {},
+    "units": { "type": ["string", "null"] },
+    "evidence_checksum": { "type": "string" },
+    "capability_provenance": { "type": "string" },
+    "validity_status": { "type": "string" },
+    "statement_class": {
+      "type": "string",
+      "enum": ["OBSERVED", "MODEL-INFERRED", "RULE-ASSISTED", "UNKNOWN"]
+    },
+    "missingness_notes": { "type": ["string", "null"] }
+  }
+}
